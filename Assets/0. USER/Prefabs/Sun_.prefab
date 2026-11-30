@@ -320,6 +320,7 @@ GameObject:
   - component: {fileID: 1582317437193375591}
   - component: {fileID: 2821192105990680620}
   - component: {fileID: 5860079715505596494}
+  - component: {fileID: 4850152988297360861}
   m_Layer: 0
   m_Name: Sun_
   m_TagString: Untagged
@@ -440,3 +441,19 @@ MonoBehaviour:
   blendDistance: 0
   weight: 1
   sharedProfile: {fileID: 11400000, guid: be6570d5094133f4b98998b0516f0994, type: 2}
+--- !u!114 &4850152988297360861
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5943060679635693424}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48476d3e5e00555498fd8b73482d5746, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.SunCarAnchor
+  car: {fileID: 0}
+  directionalLight: {fileID: 0}
+  worldOffset: {x: 0, y: 247, z: 923}
+  aimHeight: 1.2
