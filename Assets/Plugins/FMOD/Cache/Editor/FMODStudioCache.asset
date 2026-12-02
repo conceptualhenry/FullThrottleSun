@@ -15,10 +15,10 @@ MonoBehaviour:
   Path: FMOD/FTSFMOD/Build/Desktop/TheDrive.bank
   Name: TheDrive
   StudioPath: bank:/Radio/TheDrive
-  lastModified: 639298279632591747
+  lastModified: 639312077032381627
   FileSizes:
   - Name: Desktop
-    Value: 7935200
+    Value: 7919904
   Exists: 1
 --- !u!114 &-7889227180977039667
 MonoBehaviour:
@@ -46,7 +46,7 @@ MonoBehaviour:
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 4141
+  Length: 3500
 --- !u!114 &-1263369554567240768
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -62,10 +62,10 @@ MonoBehaviour:
   Path: FMOD/FTSFMOD/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639298279631947312
+  lastModified: 639312077031731437
   FileSizes:
   - Name: Desktop
-    Value: 1074
+    Value: 16960
   Exists: 1
 --- !u!114 &11400000
 MonoBehaviour:
@@ -86,18 +86,21 @@ MonoBehaviour:
   EditorEvents:
   - {fileID: 1135797302248185130}
   - {fileID: -7889227180977039667}
+  - {fileID: 8934761002176774305}
   EditorParameters: []
   MasterBanks:
   - {fileID: -1263369554567240768}
   StringsBanks:
   - {fileID: 2760901062568007239}
   cacheVersion: 131861
-  cacheTime: 639298279632591747
+  cacheTime: 639312077032381627
   SerializableEventsDict:
   - key: event:/TheDriveMusic
     index: 0
   - key: event:/TheDriveVoice
     index: 1
+  - key: event:/RadioTransition
+    index: 2
 --- !u!114 &1135797302248185130
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -124,7 +127,7 @@ MonoBehaviour:
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 161280
+  Length: 5000
 --- !u!114 &2760901062568007239
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -140,8 +143,35 @@ MonoBehaviour:
   Path: FMOD/FTSFMOD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639298279631957463
+  lastModified: 639312077031751434
   FileSizes:
   - Name: Desktop
-    Value: 880
+    Value: 938
   Exists: 1
+--- !u!114 &8934761002176774305
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/RadioTransition
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/RadioTransition
+  Guid:
+    Data1: 154608639
+    Data2: 1077732784
+    Data3: 834575286
+    Data4: 1805792936
+  Banks:
+  - {fileID: -1263369554567240768}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1280

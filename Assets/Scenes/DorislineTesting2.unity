@@ -1387,6 +1387,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13f341f775a368443809bb2cf8a07e67, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RadioPlayer
+  Zap:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   Voice:
     Guid:
       Data1: 0
@@ -1401,27 +1408,6 @@ MonoBehaviour:
       Data3: 0
       Data4: 0
     Path: 
-  Transitions:
-  - {fileID: 8300000, guid: ab78a6ee63a0d43448ded2bf3865b39a, type: 3}
-  - {fileID: 8300000, guid: 2e8e44833cfbf48469555243445c34ef, type: 3}
-  TheDriveVoice:
-  - {fileID: 8300000, guid: 009e93283f5cf394780b3597999bf65f, type: 3}
-  - {fileID: 8300000, guid: aaaac4150d6665247b58158905c9f95d, type: 3}
-  - {fileID: 8300000, guid: 1b82fb83d44a29046aa48a3ca9daa078, type: 3}
-  - {fileID: 8300000, guid: 82efc4efa44377e4ab734f430cd31e08, type: 3}
-  - {fileID: 8300000, guid: 566b672ca0a653046add1b0929226d15, type: 3}
-  - {fileID: 8300000, guid: 0316add260baf874f920a1745e4a1be6, type: 3}
-  - {fileID: 8300000, guid: 14ad816f307d67944a7edc4dd3fa188a, type: 3}
-  - {fileID: 8300000, guid: e90a8fa4a0ba1044dbbf6961ad5bc1d9, type: 3}
-  - {fileID: 8300000, guid: eb54ec00d13b07041b1b1c1b028ca486, type: 3}
-  - {fileID: 8300000, guid: 206def79936c702489561b144257c5fd, type: 3}
-  - {fileID: 8300000, guid: 3737e1a8d345a5f4a91012c9903f6085, type: 3}
-  TheDriveMusic:
-  - {fileID: 8300000, guid: d11cda0191ea0884cb48edbb52c00a27, type: 3}
-  - {fileID: 8300000, guid: ba320f6ff5d8d8a40834b8cb5aacee8c, type: 3}
-  - {fileID: 8300000, guid: 43a356f14b50f0a4a8129ab8585880af, type: 3}
-  - {fileID: 8300000, guid: 30c9473c0c2e3f14582037a7d3139465, type: 3}
-  - {fileID: 8300000, guid: 6883b861d992bfc4daaa0f826811c479, type: 3}
 --- !u!82 &349459014
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1931,6 +1917,7 @@ GameObject:
   - component: {fileID: 444837312}
   - component: {fileID: 444837311}
   - component: {fileID: 444837310}
+  - component: {fileID: 444837328}
   m_Layer: 0
   m_Name: Car
   m_TagString: Untagged
@@ -2161,6 +2148,8 @@ MonoBehaviour:
   reverseTorqueScale: 0.5
   maxReverseSpeed: 8
   autoGear: 1
+  driveCreep: 0.12
+  driveCreepFadeSpeed: 4
   brakeTorque: 1200
   handbrakeTorque: 3000
   antiLockBrakes: 1
@@ -2478,6 +2467,21 @@ Transform:
   - {fileID: 605383615}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &444837328
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 444837309}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 198cc2ec218d3fc4ba9c759e20216fc1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CarUIManager
+  milesDriven: 0
+  mph: 0
+  milesDisplay: {fileID: 0}
 --- !u!1 &467665606
 GameObject:
   m_ObjectHideFlags: 0
@@ -6958,7 +6962,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc6cea5e57d56c846a48ad145cf5dbeb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CopBehavior
-  copPrefab: {fileID: 1829922410192357324, guid: ad0f80dc67ce9684b8972b2f04854d93, type: 3}
   player: {fileID: 444837327}
   speed: 5
   violationTracker: {fileID: 2091885583}
@@ -7630,6 +7633,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ViolationTracker
   maxViolations: 3
   currentViolations: 0
+  copPrefab: {fileID: 1829922410192357324, guid: ad0f80dc67ce9684b8972b2f04854d93, type: 3}
+  player: {fileID: 444837327}
+  distance: 15
+  cooldownDuration: 5
+  reasonText: {fileID: 0}
 --- !u!1 &2092299696
 GameObject:
   m_ObjectHideFlags: 0

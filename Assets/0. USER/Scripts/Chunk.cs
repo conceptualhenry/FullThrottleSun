@@ -11,7 +11,7 @@ public class Chunk : MonoBehaviour
     }
 
     // use this method to access the speedlimit value!
-    int GetSpeedLimit()
+    public int GetSpeedLimit()
     {
         return speedLimit;
     }

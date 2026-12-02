@@ -86,6 +86,12 @@ public class StopSign : MonoBehaviour
             //reasonText.text = "Failure to stop.";
             violationTracker.currentViolations++;
             Debug.Log("violation detected!");
+
+            /*if(violationTracker.currentViolations == violationTracker.maxViolations)
+            {
+                reasonText.text = "Failure to stop.";
+            }
+            */
         }
     }
 }

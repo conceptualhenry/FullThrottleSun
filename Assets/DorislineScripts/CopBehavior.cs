@@ -3,9 +3,6 @@ using UnityEngine.AI;
 
 public class CopBehavior : MonoBehaviour
 {
-    public GameObject copPrefab;
-    private GameObject spawnedCop;
-    
     public Transform player;
     public float speed;
     private float distance;
@@ -18,8 +15,6 @@ public class CopBehavior : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        spawnedCop = Instantiate(copPrefab, Vector3.zero, Quaternion.identity);
-        spawnedCop.SetActive(false);
         //violationTracker = GetComponent<ViolationTracker>();
 
         //player = GameObject.FindGameObjectWithTag("Player").transform;
@@ -33,7 +28,6 @@ public class CopBehavior : MonoBehaviour
         if (violationTracker.currentViolations == 1)
         {
             followingPlayer = true;
-            spawnedCop.SetActive(true);
 
             float distance = Vector3.Distance(transform.position, player.position);
             Debug.Log("Distance from player: {distance}");

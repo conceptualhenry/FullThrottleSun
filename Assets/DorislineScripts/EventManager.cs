@@ -10,7 +10,7 @@ public class EventManager : MonoBehaviour
     private Action[] actions;
 
     public MeshRenderer carMDoorMesh;
-    public int elementIndex = 2;
+    public int elementIndex = 3;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -29,6 +29,7 @@ public class EventManager : MonoBehaviour
     void Phone()
     {
         Debug.Log("Phone Ringing");
+
         //phone rings
         if (Keyboard.current.qKey.wasPressedThisFrame)
         {
@@ -38,6 +39,7 @@ public class EventManager : MonoBehaviour
         if (Keyboard.current.eKey.wasPressedThisFrame)
         {
             //decline
+            //auto decline after 10 seconds 
             //They call repeatedly to annoy you
         }
     }
