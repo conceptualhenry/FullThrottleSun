@@ -74,6 +74,7 @@ crashlytics-build.properties
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
 
+<<<<<<< HEAD
 #FMOD GIT-IGNORES -------------------------------------------------
 
 # Never ignore DLLs in the FMOD subfolder.
@@ -96,3 +97,4 @@ fmod_editor.log
 
 Assets/Plugins/FMOD/**/*.bundle text eol=lf
 Assets/Plugins/FMOD/**/Info.plist text eol=lf
+
