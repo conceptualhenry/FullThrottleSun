@@ -13,6 +13,7 @@ public class WorldGen : MonoBehaviour
     public Chunk newChunk;
 
     [SerializeField] List<GameObject> mainChunks = new List<GameObject>();
+    [SerializeField] bool TransitionsActive = true;
     [SerializeField] List<GameObject> transitionChunks = new List<GameObject>();
 
     GameObject toSpawn;
@@ -91,7 +92,7 @@ public class WorldGen : MonoBehaviour
         else if (d == Direction.East)  spawnPt = new Vector3(exitE.x + chunkWidth,0,exitE.z);
         else if (d == Direction.West)  spawnPt = new Vector3(exitW.x - chunkWidth,0,exitW.z);
         
-        if (transition)
+        if (transition && TransitionsActive)
         {
             toSpawn = transitionChunks[UnityEngine.Random.Range(0, transitionChunks.Count)];
         }
