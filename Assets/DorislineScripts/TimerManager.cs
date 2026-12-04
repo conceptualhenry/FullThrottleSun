@@ -16,15 +16,24 @@ public class TimerManager : MonoBehaviour
     private bool isFadingOut = false;
     private float startIntensity = 0f;
 
+    public TextMeshProUGUI reasonText;
+    public GameObject lostScreen;
+
+    [Header("Vignette Effect Settings")]
+    [Tooltip("Duration of Fading In/Out Effect")]
+    [SerializeField] private float duration;
+    [Tooltip("Intensity of Effect")]
+    [SerializeField] private float maxIntensity;
+
     [Header("Sleep Settings")]
     public float energyTimer;
     public float maxTime;
     private bool stopTimer = false;
-    [SerializeField] private float duration;
-    [SerializeField] private float maxIntensity;
 
-    public TextMeshProUGUI reasonText;
-    public GameObject lostScreen;
+    [Header("Tempurature Settings")]
+    public float tempTimer;
+    private bool hotTemp;
+    private bool coldTemp;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -115,6 +124,7 @@ public class TimerManager : MonoBehaviour
         startIntensity = vignette.intensity.value;
         elapsedTime = 0f;
         isFadingOut = true;
+        isFadingIn = false;
     }
 
     public void TriggerVignette()
@@ -124,5 +134,6 @@ public class TimerManager : MonoBehaviour
         startIntensity = vignette.intensity.value;
         elapsedTime = 0f;
         isFadingIn = true;
+        isFadingOut = false;
     }
 }

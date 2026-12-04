@@ -5786,6 +5786,10 @@ PrefabInstance:
       propertyPath: reasonText
       value: 
       objectReference: {fileID: 57903992}
+    - target: {fileID: 8981796718460971239, guid: cc9a6090b9a83d7479ff8c3e75f86bfb, type: 3}
+      propertyPath: violationTracker
+      value: 
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7703,6 +7707,7 @@ MonoBehaviour:
   vignette: {fileID: 0}
   energyTimer: 15
   maxTime: 15
+  tempTimer: 0
   duration: 1.5
   maxIntensity: 0.4
   reasonText: {fileID: 57903992}
@@ -7997,6 +8002,7 @@ MonoBehaviour:
   theLine: {fileID: 1611499875}
   reasonText: {fileID: 0}
   lostScreen: {fileID: 0}
+  violationTracker: {fileID: 0}
 --- !u!136 &2119651766
 CapsuleCollider:
   m_ObjectHideFlags: 0

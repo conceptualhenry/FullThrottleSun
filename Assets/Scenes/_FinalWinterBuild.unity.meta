@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Scenes/_FinalWinterBuild.unity.meta
 guid: 3be3f69a476e4e045b6ad921cbfda709
+========
+guid: ebdfb0960dfd0de4b931a7a7d0ed1dbc
+>>>>>>>> Dorisline:Assets/Scenes/DorislineTesting2.unity.meta
 DefaultImporter:
   externalObjects: {}
   userData: 
