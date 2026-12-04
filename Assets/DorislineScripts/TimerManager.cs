@@ -102,7 +102,7 @@ public class TimerManager : MonoBehaviour
             {
                 stopTimer = true;
                 lostScreen.SetActive(true);
-                reasonText.text = "Falling asleep at the wheel";
+                //reasonText.text = "Falling asleep at the wheel";
                 yield break;
             }
 
