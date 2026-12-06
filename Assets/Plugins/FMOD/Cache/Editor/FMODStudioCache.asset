@@ -15,10 +15,10 @@ MonoBehaviour:
   Path: FMOD/FTSFMOD/Build/Desktop/TheDrive.bank
   Name: TheDrive
   StudioPath: bank:/Radio/TheDrive
-  lastModified: 639312077032381627
+  lastModified: 639321649126632418
   FileSizes:
   - Name: Desktop
-    Value: 7919904
+    Value: 7939168
   Exists: 1
 --- !u!114 &-7889227180977039667
 MonoBehaviour:
@@ -62,7 +62,7 @@ MonoBehaviour:
   Path: FMOD/FTSFMOD/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639312077031731437
+  lastModified: 639321649124470805
   FileSizes:
   - Name: Desktop
     Value: 16960
@@ -87,13 +87,14 @@ MonoBehaviour:
   - {fileID: 1135797302248185130}
   - {fileID: -7889227180977039667}
   - {fileID: 8934761002176774305}
+  - {fileID: 8393099271528048634}
   EditorParameters: []
   MasterBanks:
   - {fileID: -1263369554567240768}
   StringsBanks:
   - {fileID: 2760901062568007239}
   cacheVersion: 131861
-  cacheTime: 639312077032381627
+  cacheTime: 639321649126632418
   SerializableEventsDict:
   - key: event:/TheDriveMusic
     index: 0
@@ -143,11 +144,38 @@ MonoBehaviour:
   Path: FMOD/FTSFMOD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639312077031751434
+  lastModified: 639321649124527163
   FileSizes:
   - Name: Desktop
-    Value: 938
+    Value: 1030
   Exists: 1
+--- !u!114 &8393099271528048634
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/TheDriveVoice 2
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/TheDriveVoice 2
+  Guid:
+    Data1: 665654506
+    Data2: 1148692889
+    Data3: 150279820
+    Data4: -2093359699
+  Banks:
+  - {fileID: -8104897025245061183}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1780
 --- !u!114 &8934761002176774305
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -174,4 +202,4 @@ MonoBehaviour:
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 1280
+  Length: 1000

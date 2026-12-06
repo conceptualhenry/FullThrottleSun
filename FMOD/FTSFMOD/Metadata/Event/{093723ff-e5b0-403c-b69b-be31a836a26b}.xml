@@ -8,7 +8,7 @@
 			<value>1</value>
 		</property>
 		<relationship name="folder">
-			<destination>{540ad16f-1e91-440d-bb1c-ec58ce5a7b3d}</destination>
+			<destination>{c46812fa-edca-4176-ab03-64bfe70be180}</destination>
 		</relationship>
 		<relationship name="mixer">
 			<destination>{4e326243-aca2-4fa7-8a96-2ffbce984202}</destination>
@@ -32,7 +32,7 @@
 			<destination>{e51046b4-251d-4f28-bd7d-d5e42191a9ca}</destination>
 		</relationship>
 		<relationship name="banks">
-			<destination>{2e236f27-2a2a-4ded-9f3d-4a719bf72baf}</destination>
+			<destination>{38fd6306-3cc6-478b-975f-6151e32fbef0}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixer" id="{4e326243-aca2-4fa7-8a96-2ffbce984202}">
@@ -89,9 +89,6 @@
 	</object>
 	<object class="MixerBusPanner" id="{34306ba1-c84c-4e1a-961b-6d4120490db6}" />
 	<object class="SingleSound" id="{53dd0cc1-7c91-45bf-be4f-e5733700d678}">
-		<property name="length">
-			<value>1.2800000000000002</value>
-		</property>
 		<relationship name="audioFile">
 			<destination>{f29e07bb-ecba-4793-a21e-5f9a075dfdff}</destination>
 		</relationship>

@@ -1,3 +1,4 @@
+using FullThrottleSun.Vehicle;
 using TMPro;
 using UnityEngine;
 
@@ -10,6 +11,9 @@ public class CarUIManager : MonoBehaviour
     float mphScalar = 1.75f;
 
     [SerializeField] TextMeshProUGUI milesDisplay;
+    [SerializeField] TextMeshProUGUI mphDisplay;
+
+    TireFrictionCar engine;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -33,6 +37,10 @@ public class CarUIManager : MonoBehaviour
         if (milesDisplay.enabled)
         {
             milesDisplay.text = milesDriven.ToString("F2") + " miles driven";
+        }
+        if (mphDisplay.enabled)
+        {
+            mphDisplay.text = Mathf.Round(mph).ToString();
         }
 
     }
