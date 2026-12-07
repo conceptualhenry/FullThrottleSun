@@ -1,7 +1,9 @@
 using UnityEngine;
+using UnityEngine.AI;
 
-public class EventManager : MonoBehaviour
+public class CopBehavior : MonoBehaviour
 {
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -11,6 +13,7 @@ public class EventManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        
         
     }
 }

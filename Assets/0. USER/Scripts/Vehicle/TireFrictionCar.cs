@@ -686,5 +686,15 @@ namespace FullThrottleSun.Vehicle
             float angle = raw * (invertGyro ? -1f : 1f);
             steerInput += angle / gyroFullLockDegrees;
         }
+
+        public float getThrottleInput()
+        {
+            return throttleInput;
+        }
+
+        public float getBrakeInput()
+        {
+            return brakeInput;
+        }
     }
 }

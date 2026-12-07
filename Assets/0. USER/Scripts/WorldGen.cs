@@ -13,12 +13,15 @@ public class WorldGen : MonoBehaviour
     public Chunk newChunk;
 
     [SerializeField] List<GameObject> mainChunks = new List<GameObject>();
+    [SerializeField] bool TransitionsActive = true;
     [SerializeField] List<GameObject> transitionChunks = new List<GameObject>();
 
     GameObject toSpawn;
     public Direction spawnDirection;
 
+    [Tooltip("half of actual width, if 1000 put 500 etc")]
     [SerializeField] float chunkWidth;
+    [Tooltip("distance car is from center when new chunk is spawned")]
     [SerializeField] public float genDist;
 
     public bool transition = false;
@@ -91,7 +94,7 @@ public class WorldGen : MonoBehaviour
         else if (d == Direction.East)  spawnPt = new Vector3(exitE.x + chunkWidth,0,exitE.z);
         else if (d == Direction.West)  spawnPt = new Vector3(exitW.x - chunkWidth,0,exitW.z);
         
-        if (transition)
+        if (transition && TransitionsActive)
         {
             toSpawn = transitionChunks[UnityEngine.Random.Range(0, transitionChunks.Count)];
         }
