@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Scenes/MenuEndScreen.unity.meta
 guid: a3ff0365f10b64a4cbfe77b3cf1007c9
+========
+guid: e44f5db9688a3814f9f061cdab637f67
+>>>>>>>> Elisenia:Assets/Scenes/2-Lane Highway.unity.meta
 DefaultImporter:
   externalObjects: {}
   userData: 
