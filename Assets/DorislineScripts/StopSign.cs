@@ -7,26 +7,27 @@ using UnityEngine.UIElements;
 
 public class StopSign : MonoBehaviour
 {
+    /*
     [Header("Colliders to ignore")]
     public List<BoxCollider> ignoreColliders;
     private HashSet<Collider> ignoreCol;
+    */
 
     [Header("Car Variables")]
     private float speedLimit = 0.5f;
     public GameObject theLine;
     private bool carStopped;
 
-    [Header("Reason Variables")]
+    //[Header("Reason Variables")]
     //public TextMeshProUGUI reasonText;
     //public GameObject lostScreen;
-
-    [Header("Other scripts")]
-    public ViolationTracker violationTracker;
+    private ViolationTracker violationTracker;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        ignoreCol = new HashSet<Collider>(ignoreColliders);
+        //ignoreCol = new HashSet<Collider>(ignoreColliders);
+        violationTracker = FindAnyObjectByType<ViolationTracker>();
         carStopped = false;
     }
 
@@ -40,10 +41,24 @@ public class StopSign : MonoBehaviour
     }
     private void OnTriggerStay(Collider other)
     {
+        /*
         if(ignoreCol.Contains(other))
         {
             return;
         }
+        */
+        Collider carCollider = GetComponent<Collider>();
+        GameObject playerObj = GameObject.FindWithTag("Player");
+
+        if (playerObj != null)
+        {
+            BoxCollider[] playerColliders = playerObj.GetComponents<BoxCollider>();
+            for (int i = 1; i < playerColliders.Length; i++)
+            {
+                Physics.IgnoreCollision(carCollider, playerColliders[i], true);
+            }
+        }
+
        if(other.CompareTag("Player"))
         {
             float speed = other.attachedRigidbody.linearVelocity.sqrMagnitude;
@@ -60,10 +75,25 @@ public class StopSign : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
+        /*
         if (ignoreCol.Contains(other))
         {
             return;
         }
+        */
+
+        Collider carCollider = GetComponent<Collider>();
+        GameObject playerObj = GameObject.FindWithTag("Player");
+
+        if (playerObj != null)
+        {
+            BoxCollider[] playerColliders = playerObj.GetComponents<BoxCollider>();
+            for (int i = 1; i < playerColliders.Length; i++)
+            {
+                Physics.IgnoreCollision(carCollider, playerColliders[i], true);
+            }
+        }
+
         if (other.CompareTag("Player") && carStopped)
         { 
             GetComponent<Collider>().enabled = true;
