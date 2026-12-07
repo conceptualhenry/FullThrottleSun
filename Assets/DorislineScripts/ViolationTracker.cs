@@ -44,7 +44,7 @@ public class ViolationTracker : MonoBehaviour
             cooldownTimer -= Time.deltaTime;
         }
 
-        //CheckSpeedLimit();
+        CheckSpeedLimit();
 
         if(currentViolations == 1 && !copSpawned)
         {
@@ -83,7 +83,7 @@ public class ViolationTracker : MonoBehaviour
             }
         }
     }
-    /*
+    
     void CheckSpeedLimit()
     {
         if(cooldownTimer <= 0)
@@ -97,14 +97,15 @@ public class ViolationTracker : MonoBehaviour
             }
         }
 
-        
+        /*
         if(currentViolations == maxViolations)
         {
             reasonText.text = "Speeding";
         }
+        */
         
     }
-    */
+    
 
     void SpawnCop()
     {
