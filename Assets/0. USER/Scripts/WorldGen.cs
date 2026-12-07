@@ -19,7 +19,9 @@ public class WorldGen : MonoBehaviour
     GameObject toSpawn;
     public Direction spawnDirection;
 
+    [Tooltip("half of actual width, if 1000 put 500 etc")]
     [SerializeField] float chunkWidth;
+    [Tooltip("distance car is from center when new chunk is spawned")]
     [SerializeField] public float genDist;
 
     public bool transition = false;
