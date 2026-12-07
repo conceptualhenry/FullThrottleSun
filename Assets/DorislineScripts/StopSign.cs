@@ -17,8 +17,8 @@ public class StopSign : MonoBehaviour
     private bool carStopped;
 
     [Header("Reason Variables")]
-    public TextMeshProUGUI reasonText;
-    public GameObject lostScreen;
+    //public TextMeshProUGUI reasonText;
+    //public GameObject lostScreen;
 
     [Header("Other scripts")]
     public ViolationTracker violationTracker;

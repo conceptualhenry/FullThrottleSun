@@ -31,6 +31,8 @@ public class EventManager : MonoBehaviour
         Debug.Log("Phone Ringing");
 
         //phone rings
+        // In VR if the player picks up the phone it is considered an answer but if they don't pick it up after 10 seconds it declines
+
         if (Keyboard.current.qKey.wasPressedThisFrame)
         {
             //answer
