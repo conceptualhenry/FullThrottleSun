@@ -365,7 +365,7 @@ Transform:
   m_GameObject: {fileID: 7614036385077930877}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0, z: 0}
+  m_LocalPosition: {x: 0, y: -0.15, z: 0}
   m_LocalScale: {x: 100, y: 1, z: 100}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -465,7 +465,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e88dd9b79bb0654f976ae1fd4404b36, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Chunk
-  centerPt: {x: 0, y: 0}
+  centerPt: {x: 0, y: 0, z: 0}
+  speedLimit: 60
 --- !u!1 &8308784369239058772
 GameObject:
   m_ObjectHideFlags: 0
