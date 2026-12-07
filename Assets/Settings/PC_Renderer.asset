@@ -23,7 +23,7 @@ MonoBehaviour:
     falloff: 1
     depthNear: 6
     depthFar: 22
-    color: {r: 1, g: 0.42, b: 0.18, a: 1}
+    color: {r: 1, g: 0.28, b: 0.1, a: 1}
     requireSunZone: 1
     renderPassEvent: 550
   shader: {fileID: 4800000, guid: 47047973f3e80c64d83c1e3cdd0e3677, type: 3}
