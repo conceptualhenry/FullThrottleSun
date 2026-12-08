@@ -1,26 +1,50 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class Menus : MonoBehaviour
 {
-    [Header("MPH Scripts")]
+    public GameObject endScreen;
+
+    [Header("Scripts")]
     public WorldGen worldGen;
     public CarUIManager carUIManager;
+    public ViolationTracker violationTracker;
+
+    [Header("End screen Text")]
+    public TextMeshProUGUI reasonText;
+    public TextMeshProUGUI milesDriven;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        //milesDriven
+        UnshowEnd();
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        if(violationTracker.currentViolations == 4)
+        {
+            ShowEnd();
+        }
+    }
+
+    public void ShowEnd()
+    {
+        endScreen.SetActive(true);
+        reasonText.text = "The Offense: ";
+        milesDriven.text = "Miles Driven: " + carUIManager.milesDriven;
+    }
+
+    public void UnshowEnd()
+    {
+        endScreen.SetActive(false);
     }
 
     public void RestartGame()
     {
         SceneManager.LoadScene("_FinalWinterBuild");
+        endScreen.SetActive(false);
     }
 }
