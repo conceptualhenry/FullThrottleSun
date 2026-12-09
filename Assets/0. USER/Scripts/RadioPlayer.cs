@@ -30,7 +30,7 @@ public class RadioPlayer : MonoBehaviour
     FMOD.Studio.PLAYBACK_STATE state;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
         currentPlaying = FMODUnity.RuntimeManager.CreateInstance(Voice);
         currentPlaying.start();
