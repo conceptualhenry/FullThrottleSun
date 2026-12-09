@@ -47,9 +47,13 @@ MonoBehaviour:
   currentChunk: {fileID: 0}
   newChunk: {fileID: 0}
   mainChunks:
-  - {fileID: 7614036385077930877, guid: 228c5cfab5213904dbea7d22859c72cb, type: 3}
+  - {fileID: 7614036385077930877, guid: 12dd6c5bc42985c48820c410c78980cb, type: 3}
+  - {fileID: 7614036385077930877, guid: f91228890026ec14aa6f48853a73575c, type: 3}
+  - {fileID: 7614036385077930877, guid: eb5a7292a35acdf4fb03a9a201de7635, type: 3}
+  TransitionsActive: 0
   transitionChunks:
-  - {fileID: 7614036385077930877, guid: 0dba742bdfbdbac47ab25b9fdec683e9, type: 3}
+  - {fileID: 7614036385077930877, guid: 12dd6c5bc42985c48820c410c78980cb, type: 3}
   spawnDirection: 0
-  chunkWidth: 150
-  genDist: 115
+  chunkWidth: 500
+  genDist: 200
+  transition: 0

@@ -516,8 +516,6 @@ MonoBehaviour:
   m_Script: {fileID: 245276164}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: 0, z: 0}
-  pickCollider: {fileID: 0}
 --- !u!23 &4478464
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1138,8 +1136,6 @@ MonoBehaviour:
   m_Script: {fileID: 1918862292}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: -1, z: 1}
-  pickCollider: {fileID: 9876396}
 --- !u!23 &9876395
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2630,8 +2626,6 @@ MonoBehaviour:
   m_Script: {fileID: 1128075527}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: 1, z: 1}
-  pickCollider: {fileID: 16922225}
 --- !u!23 &16922224
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -3723,8 +3717,6 @@ MonoBehaviour:
   m_Script: {fileID: 432972780}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: 0, z: 0}
-  pickCollider: {fileID: 0}
 --- !u!23 &27098018
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -4466,8 +4458,6 @@ MonoBehaviour:
   m_Script: {fileID: 1918862292}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: -1, z: 1}
-  pickCollider: {fileID: 35539960}
 --- !u!23 &35539959
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -4944,8 +4934,6 @@ MonoBehaviour:
   m_Script: {fileID: 245276164}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: 0, z: 0}
-  pickCollider: {fileID: 0}
 --- !u!23 &48782840
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -5463,8 +5451,6 @@ MonoBehaviour:
   m_Script: {fileID: 364825318}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: 0, z: 0}
-  pickCollider: {fileID: 0}
 --- !u!23 &51663563
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -5593,8 +5579,6 @@ MonoBehaviour:
   m_Script: {fileID: 1348367703}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: -1, z: 1}
-  pickCollider: {fileID: 52947860}
 --- !u!23 &52947859
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -5957,8 +5941,6 @@ MonoBehaviour:
   m_Script: {fileID: 1128075527}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: 1, z: -1}
-  pickCollider: {fileID: 55744042}
 --- !u!23 &55744041
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -6511,8 +6493,6 @@ MonoBehaviour:
   m_Script: {fileID: 1736299156}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: 0, z: 0}
-  pickCollider: {fileID: 58975346}
 --- !u!23 &58975345
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -7031,8 +7011,6 @@ MonoBehaviour:
   m_Script: {fileID: 364825318}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: 0, z: 0}
-  pickCollider: {fileID: 0}
 --- !u!23 &65577545
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -7215,8 +7193,6 @@ MonoBehaviour:
   m_Script: {fileID: 245276164}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: -1, z: 1}
-  pickCollider: {fileID: 68298463}
 --- !u!23 &68298462
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -9084,8 +9060,6 @@ MonoBehaviour:
   m_Script: {fileID: 1918862292}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: -1, z: -1}
-  pickCollider: {fileID: 79143362}
 --- !u!23 &79143361
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -9796,8 +9770,6 @@ MonoBehaviour:
   m_Script: {fileID: 467739855}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: 1, z: 0}
-  pickCollider: {fileID: 82605516}
 --- !u!23 &82605515
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -10844,8 +10816,6 @@ MonoBehaviour:
   m_Script: {fileID: 1346951948}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: 0, z: 0}
-  pickCollider: {fileID: 97420720}
 --- !u!23 &97420719
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -11430,8 +11400,6 @@ MonoBehaviour:
   m_Script: {fileID: 1128075527}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: -1, z: 0}
-  pickCollider: {fileID: 102487164}
 --- !u!23 &102487163
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -12783,8 +12751,6 @@ MonoBehaviour:
   m_Script: {fileID: 1348367703}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: -1, z: 0}
-  pickCollider: {fileID: 116268811}
 --- !u!23 &116268810
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -14267,8 +14233,6 @@ MonoBehaviour:
   m_Script: {fileID: 1348367703}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: -1, z: -1}
-  pickCollider: {fileID: 135644207}
 --- !u!23 &135644206
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -14396,8 +14360,6 @@ MonoBehaviour:
   m_Script: {fileID: 467739855}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: -1, z: 0}
-  pickCollider: {fileID: 135802426}
 --- !u!23 &135802425
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -15986,8 +15948,6 @@ MonoBehaviour:
   m_Script: {fileID: 1736299156}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: -1, z: 0}
-  pickCollider: {fileID: 151749599}
 --- !u!23 &151749598
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -16116,8 +16076,6 @@ MonoBehaviour:
   m_Script: {fileID: 364825318}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: 0, z: 0}
-  pickCollider: {fileID: 0}
 --- !u!23 &151969747
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -17230,8 +17188,6 @@ MonoBehaviour:
   m_Script: {fileID: 245276164}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: 0, z: 0}
-  pickCollider: {fileID: 0}
 --- !u!23 &162835671
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -17639,8 +17595,6 @@ MonoBehaviour:
   m_Script: {fileID: 245276164}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: 0, z: 0}
-  pickCollider: {fileID: 0}
 --- !u!23 &166576575
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -18730,8 +18684,6 @@ MonoBehaviour:
   m_Script: {fileID: 1736299156}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: 0, z: -1}
-  pickCollider: {fileID: 175434981}
 --- !u!23 &175434980
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -19190,8 +19142,6 @@ MonoBehaviour:
   m_Script: {fileID: 245276164}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: 0, z: 0}
-  pickCollider: {fileID: 0}
 --- !u!23 &178978372
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -20668,8 +20618,6 @@ MonoBehaviour:
   m_Script: {fileID: 1346951948}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: 1, z: -1}
-  pickCollider: {fileID: 194117532}
 --- !u!23 &194117531
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -21786,8 +21734,6 @@ MonoBehaviour:
   m_Script: {fileID: 245276164}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: -1, z: 1}
-  pickCollider: {fileID: 202165488}
 --- !u!23 &202165487
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -21915,8 +21861,6 @@ MonoBehaviour:
   m_Script: {fileID: 363672513}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: 0, z: -1}
-  pickCollider: {fileID: 202282938}
 --- !u!23 &202282937
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -22339,8 +22283,6 @@ MonoBehaviour:
   m_Script: {fileID: 1918862292}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: 0, z: 1}
-  pickCollider: {fileID: 204415974}
 --- !u!23 &204415973
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -23151,8 +23093,6 @@ MonoBehaviour:
   m_Script: {fileID: 1128075527}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: 0, z: -1}
-  pickCollider: {fileID: 211758435}
 --- !u!23 &211758434
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -24444,8 +24384,6 @@ MonoBehaviour:
   m_Script: {fileID: 237474034}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: 0, z: 0}
-  pickCollider: {fileID: 0}
 --- !u!23 &221286994
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -25601,8 +25539,6 @@ MonoBehaviour:
   m_Script: {fileID: 1346951948}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: 1, z: -1}
-  pickCollider: {fileID: 232572525}
 --- !u!23 &232572524
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -29380,8 +29316,6 @@ MonoBehaviour:
   m_Script: {fileID: 1348367703}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: -1, z: -1}
-  pickCollider: {fileID: 260841591}
 --- !u!23 &260841590
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -29880,8 +29814,6 @@ MonoBehaviour:
   m_Script: {fileID: 1918862292}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: 1, z: 1}
-  pickCollider: {fileID: 264300333}
 --- !u!23 &264300332
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -30812,8 +30744,6 @@ MonoBehaviour:
   m_Script: {fileID: 467739855}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: -1, z: 1}
-  pickCollider: {fileID: 270020881}
 --- !u!23 &270020880
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -32083,8 +32013,6 @@ MonoBehaviour:
   m_Script: {fileID: 1346951948}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: -1, z: 0}
-  pickCollider: {fileID: 280293010}
 --- !u!23 &280293009
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -32559,8 +32487,6 @@ MonoBehaviour:
   m_Script: {fileID: 363672513}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: 0, z: 0}
-  pickCollider: {fileID: 286874301}
 --- !u!23 &286874300
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -32810,8 +32736,6 @@ MonoBehaviour:
   m_Script: {fileID: 1348367703}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: 0, z: 1}
-  pickCollider: {fileID: 288378644}
 --- !u!23 &288378643
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -34574,8 +34498,6 @@ MonoBehaviour:
   m_Script: {fileID: 1736299156}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: -1, z: 1}
-  pickCollider: {fileID: 316854644}
 --- !u!23 &316854643
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -34927,8 +34849,6 @@ MonoBehaviour:
   m_Script: {fileID: 467739855}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: 0, z: -1}
-  pickCollider: {fileID: 319927232}
 --- !u!23 &319927231
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -35475,8 +35395,6 @@ MonoBehaviour:
   m_Script: {fileID: 363672513}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: -1, z: -1}
-  pickCollider: {fileID: 325254809}
 --- !u!23 &325254808
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -36490,8 +36408,6 @@ MonoBehaviour:
   m_Script: {fileID: 1736299156}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: -1, z: 0}
-  pickCollider: {fileID: 335467089}
 --- !u!23 &335467088
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -37251,8 +37167,6 @@ MonoBehaviour:
   m_Script: {fileID: 363672513}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: 1, z: -1}
-  pickCollider: {fileID: 341624489}
 --- !u!23 &341624488
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -37612,7 +37526,7 @@ GameObject:
   - component: {fileID: 344891984}
   m_Layer: 0
   m_Name: Car
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -38226,8 +38140,6 @@ MonoBehaviour:
   m_Script: {fileID: 1736299156}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: 0, z: 1}
-  pickCollider: {fileID: 346747279}
 --- !u!23 &346747278
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -39357,8 +39269,6 @@ MonoBehaviour:
   m_Script: {fileID: 1918862292}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: 0, z: 1}
-  pickCollider: {fileID: 355181963}
 --- !u!23 &355181962
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -43983,8 +43893,6 @@ MonoBehaviour:
   m_Script: {fileID: 467739855}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: 1, z: 1}
-  pickCollider: {fileID: 402841211}
 --- !u!23 &402841210
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -44292,8 +44200,6 @@ MonoBehaviour:
   m_Script: {fileID: 1736299156}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: 1, z: -1}
-  pickCollider: {fileID: 406919592}
 --- !u!23 &406919591
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -46758,8 +46664,6 @@ MonoBehaviour:
   m_Script: {fileID: 1128075527}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: 1, z: -1}
-  pickCollider: {fileID: 437686164}
 --- !u!23 &437686163
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -48712,8 +48616,6 @@ MonoBehaviour:
   m_Script: {fileID: 1128075527}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: 1, z: 0}
-  pickCollider: {fileID: 454275069}
 --- !u!23 &454275068
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -52735,8 +52637,6 @@ MonoBehaviour:
   m_Script: {fileID: 1348367703}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: 0, z: 0}
-  pickCollider: {fileID: 488500240}
 --- !u!23 &488500239
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -54487,8 +54387,6 @@ MonoBehaviour:
   m_Script: {fileID: 1736299156}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: 0, z: 0}
-  pickCollider: {fileID: 507463756}
 --- !u!23 &507463755
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -58664,8 +58562,6 @@ MonoBehaviour:
   m_Script: {fileID: 1348367703}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: 1, z: -1}
-  pickCollider: {fileID: 542239061}
 --- !u!23 &542239060
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -59621,8 +59517,6 @@ MonoBehaviour:
   m_Script: {fileID: 1918862292}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: -1, z: 0}
-  pickCollider: {fileID: 549797832}
 --- !u!23 &549797831
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -60662,8 +60556,6 @@ MonoBehaviour:
   m_Script: {fileID: 1346951948}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: 0, z: -1}
-  pickCollider: {fileID: 559234251}
 --- !u!23 &559234250
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -61069,8 +60961,6 @@ MonoBehaviour:
   m_Script: {fileID: 1348367703}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: 0, z: -1}
-  pickCollider: {fileID: 566649087}
 --- !u!23 &566649086
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -63322,8 +63212,6 @@ MonoBehaviour:
   m_Script: {fileID: 1736299156}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: 1, z: 1}
-  pickCollider: {fileID: 589743405}
 --- !u!23 &589743404
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -65807,8 +65695,6 @@ MonoBehaviour:
   m_Script: {fileID: 1346951948}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: 1, z: 1}
-  pickCollider: {fileID: 613619918}
 --- !u!23 &613619917
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -66463,8 +66349,6 @@ MonoBehaviour:
   m_Script: {fileID: 1736299156}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: 1, z: 0}
-  pickCollider: {fileID: 618540985}
 --- !u!23 &618540984
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -68408,8 +68292,6 @@ MonoBehaviour:
   m_Script: {fileID: 1346951948}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: 1, z: -1}
-  pickCollider: {fileID: 644718955}
 --- !u!23 &644718954
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -69894,8 +69776,6 @@ MonoBehaviour:
   m_Script: {fileID: 1346951948}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: -1, z: 1}
-  pickCollider: {fileID: 657421040}
 --- !u!23 &657421039
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -72061,8 +71941,6 @@ MonoBehaviour:
   m_Script: {fileID: 1348367703}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: 1, z: 0}
-  pickCollider: {fileID: 680335972}
 --- !u!23 &680335971
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -72426,8 +72304,6 @@ MonoBehaviour:
   m_Script: {fileID: 1346951948}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: 1, z: 0}
-  pickCollider: {fileID: 681934906}
 --- !u!23 &681934905
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -72611,8 +72487,6 @@ MonoBehaviour:
   m_Script: {fileID: 1736299156}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: -1, z: -1}
-  pickCollider: {fileID: 683011957}
 --- !u!23 &683011956
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -74178,8 +74052,6 @@ MonoBehaviour:
   m_Script: {fileID: 1128075527}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: 0, z: 0}
-  pickCollider: {fileID: 695931466}
 --- !u!23 &695931465
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -74306,8 +74178,6 @@ MonoBehaviour:
   m_Script: {fileID: 1918862292}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: 1, z: 0}
-  pickCollider: {fileID: 696593995}
 --- !u!23 &696593994
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -76428,8 +76298,6 @@ MonoBehaviour:
   m_Script: {fileID: 1348367703}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: 0, z: 1}
-  pickCollider: {fileID: 716178548}
 --- !u!23 &716178547
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -76837,8 +76705,6 @@ MonoBehaviour:
   m_Script: {fileID: 1128075527}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: 1, z: -1}
-  pickCollider: {fileID: 718214281}
 --- !u!23 &718214280
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -78904,8 +78770,6 @@ MonoBehaviour:
   m_Script: {fileID: 1918862292}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: 0, z: 0}
-  pickCollider: {fileID: 739433561}
 --- !u!23 &739433560
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -79964,8 +79828,6 @@ MonoBehaviour:
   m_Script: {fileID: 1736299156}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: -1, z: 1}
-  pickCollider: {fileID: 745832353}
 --- !u!23 &745832352
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -80093,8 +79955,6 @@ MonoBehaviour:
   m_Script: {fileID: 1736299156}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: 1, z: 0}
-  pickCollider: {fileID: 745925039}
 --- !u!23 &745925038
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -80894,8 +80754,6 @@ MonoBehaviour:
   m_Script: {fileID: 1736299156}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: 0, z: 1}
-  pickCollider: {fileID: 749904045}
 --- !u!23 &749904044
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -81660,8 +81518,6 @@ MonoBehaviour:
   m_Script: {fileID: 1348367703}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: 1, z: 1}
-  pickCollider: {fileID: 757688897}
 --- !u!23 &757688896
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -83061,8 +82917,6 @@ MonoBehaviour:
   m_Script: {fileID: 1128075527}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: 0, z: 0}
-  pickCollider: {fileID: 765378048}
 --- !u!23 &765378047
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -88423,8 +88277,6 @@ MonoBehaviour:
   m_Script: {fileID: 1918862292}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: 1, z: -1}
-  pickCollider: {fileID: 814152621}
 --- !u!23 &814152620
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -95513,8 +95365,6 @@ MonoBehaviour:
   m_Script: {fileID: 1128075527}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: 1, z: 0}
-  pickCollider: {fileID: 890001261}
 --- !u!23 &890001260
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -96633,8 +96483,6 @@ MonoBehaviour:
   m_Script: {fileID: 1918862292}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: 1, z: 1}
-  pickCollider: {fileID: 907601699}
 --- !u!23 &907601698
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -98884,8 +98732,6 @@ MonoBehaviour:
   m_Script: {fileID: 1128075527}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: -1, z: -1}
-  pickCollider: {fileID: 938136155}
 --- !u!23 &938136154
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -99472,8 +99318,6 @@ MonoBehaviour:
   m_Script: {fileID: 1346951948}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: 1, z: 1}
-  pickCollider: {fileID: 942381668}
 --- !u!23 &942381667
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -100328,8 +100172,6 @@ MonoBehaviour:
   m_Script: {fileID: 1128075527}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: 0, z: 1}
-  pickCollider: {fileID: 949298392}
 --- !u!23 &949298391
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -100458,8 +100300,6 @@ MonoBehaviour:
   m_Script: {fileID: 1348367703}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: 1, z: -1}
-  pickCollider: {fileID: 949775288}
 --- !u!23 &949775287
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -101201,8 +101041,6 @@ MonoBehaviour:
   m_Script: {fileID: 1348367703}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: -1, z: 1}
-  pickCollider: {fileID: 953792388}
 --- !u!23 &953792387
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -103743,8 +103581,6 @@ MonoBehaviour:
   m_Script: {fileID: 1128075527}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: -1, z: 0}
-  pickCollider: {fileID: 982232726}
 --- !u!23 &982232725
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -105147,8 +104983,6 @@ MonoBehaviour:
   m_Script: {fileID: 1128075527}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: -1, z: 0}
-  pickCollider: {fileID: 998140837}
 --- !u!23 &998140836
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -106258,8 +106092,6 @@ MonoBehaviour:
   m_Script: {fileID: 1918862292}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: 1, z: 1}
-  pickCollider: {fileID: 1008238722}
 --- !u!23 &1008238721
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -106612,8 +106444,6 @@ MonoBehaviour:
   m_Script: {fileID: 1346951948}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: -1, z: -1}
-  pickCollider: {fileID: 1009292508}
 --- !u!23 &1009292507
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -111648,8 +111478,6 @@ MonoBehaviour:
   m_Script: {fileID: 1918862292}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: 0, z: -1}
-  pickCollider: {fileID: 1053685329}
 --- !u!23 &1053685328
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -112419,8 +112247,6 @@ MonoBehaviour:
   m_Script: {fileID: 1346951948}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: -1, z: -1}
-  pickCollider: {fileID: 1064784362}
 --- !u!23 &1064784361
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -113644,8 +113470,6 @@ MonoBehaviour:
   m_Script: {fileID: 1346951948}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: 1, z: 1}
-  pickCollider: {fileID: 1075725760}
 --- !u!23 &1075725759
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -114320,8 +114144,6 @@ MonoBehaviour:
   m_Script: {fileID: 1346951948}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: 1, z: 0}
-  pickCollider: {fileID: 1084213038}
 --- !u!23 &1084213037
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -115968,8 +115790,6 @@ MonoBehaviour:
   m_Script: {fileID: 1918862292}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: 0, z: -1}
-  pickCollider: {fileID: 1097838129}
 --- !u!23 &1097838128
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -120653,8 +120473,6 @@ MonoBehaviour:
   m_Script: {fileID: 1918862292}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: 0, z: -1}
-  pickCollider: {fileID: 1136743830}
 --- !u!23 &1136743829
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -121234,8 +121052,6 @@ MonoBehaviour:
   m_Script: {fileID: 1348367703}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: 1, z: 1}
-  pickCollider: {fileID: 1144590012}
 --- !u!23 &1144590011
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -121452,8 +121268,6 @@ MonoBehaviour:
   m_Script: {fileID: 1346951948}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: 0, z: 1}
-  pickCollider: {fileID: 1145279114}
 --- !u!23 &1145279113
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -122095,8 +121909,6 @@ MonoBehaviour:
   m_Script: {fileID: 1346951948}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: -1, z: 0}
-  pickCollider: {fileID: 1149524074}
 --- !u!23 &1149524073
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -123202,8 +123014,6 @@ MonoBehaviour:
   m_Script: {fileID: 1346951948}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: -1, z: 0}
-  pickCollider: {fileID: 1160939366}
 --- !u!23 &1160939365
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -124726,8 +124536,6 @@ MonoBehaviour:
   m_Script: {fileID: 1348367703}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: 1, z: 0}
-  pickCollider: {fileID: 1173769182}
 --- !u!23 &1173769181
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -128165,8 +127973,6 @@ MonoBehaviour:
   m_Script: {fileID: 1348367703}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: 0, z: 1}
-  pickCollider: {fileID: 1209112039}
 --- !u!23 &1209112038
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -130809,8 +130615,6 @@ MonoBehaviour:
   m_Script: {fileID: 1346951948}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: 0, z: -1}
-  pickCollider: {fileID: 1232283945}
 --- !u!23 &1232283944
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -131438,8 +131242,6 @@ MonoBehaviour:
   m_Script: {fileID: 1348367703}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: -1, z: -1}
-  pickCollider: {fileID: 1240291022}
 --- !u!23 &1240291021
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -132409,8 +132211,6 @@ MonoBehaviour:
   m_Script: {fileID: 1736299156}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: 0, z: -1}
-  pickCollider: {fileID: 1247601107}
 --- !u!23 &1247601106
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -132891,8 +132691,6 @@ MonoBehaviour:
   m_Script: {fileID: 1348367703}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: -1, z: 0}
-  pickCollider: {fileID: 1256736262}
 --- !u!23 &1256736261
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -134169,8 +133967,6 @@ MonoBehaviour:
   m_Script: {fileID: 1348367703}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: 1, z: 1}
-  pickCollider: {fileID: 1267528581}
 --- !u!23 &1267528580
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -135150,8 +134946,6 @@ MonoBehaviour:
   m_Script: {fileID: 1736299156}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: 0, z: 1}
-  pickCollider: {fileID: 1280387384}
 --- !u!23 &1280387383
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -135391,8 +135185,6 @@ MonoBehaviour:
   m_Script: {fileID: 1918862292}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: 0, z: 1}
-  pickCollider: {fileID: 1283471406}
 --- !u!23 &1283471405
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -141255,8 +141047,6 @@ MonoBehaviour:
   m_Script: {fileID: 1736299156}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: 1, z: 0}
-  pickCollider: {fileID: 1330764550}
 --- !u!23 &1330764549
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -142045,8 +141835,6 @@ MonoBehaviour:
   m_Script: {fileID: 1348367703}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: -1, z: 1}
-  pickCollider: {fileID: 1340105784}
 --- !u!23 &1340105783
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -147174,7 +146962,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4296975779589108067, guid: 12dd6c5bc42985c48820c410c78980cb, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.5000007
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4296975779589108067, guid: 12dd6c5bc42985c48820c410c78980cb, type: 3}
       propertyPath: m_LocalPosition.z
@@ -148121,8 +147909,6 @@ MonoBehaviour:
   m_Script: {fileID: 1918862292}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: -1, z: 1}
-  pickCollider: {fileID: 1397341750}
 --- !u!23 &1397341749
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -148947,8 +148733,6 @@ MonoBehaviour:
   m_Script: {fileID: 1736299156}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: -1, z: -1}
-  pickCollider: {fileID: 1407437381}
 --- !u!23 &1407437380
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -149936,8 +149720,6 @@ MonoBehaviour:
   m_Script: {fileID: 1736299156}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: 1, z: -1}
-  pickCollider: {fileID: 1416599152}
 --- !u!23 &1416599151
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -150065,8 +149847,6 @@ MonoBehaviour:
   m_Script: {fileID: 1736299156}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: 0, z: -1}
-  pickCollider: {fileID: 1419022573}
 --- !u!23 &1419022572
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -153688,8 +153468,6 @@ MonoBehaviour:
   m_Script: {fileID: 1918862292}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: 1, z: 0}
-  pickCollider: {fileID: 1449426636}
 --- !u!23 &1449426635
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -153872,8 +153650,6 @@ MonoBehaviour:
   m_Script: {fileID: 1918862292}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: 0, z: 0}
-  pickCollider: {fileID: 1451595751}
 --- !u!23 &1451595750
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -159415,8 +159191,6 @@ MonoBehaviour:
   m_Script: {fileID: 1736299156}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: -1, z: -1}
-  pickCollider: {fileID: 1500559807}
 --- !u!23 &1500559806
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -166222,8 +165996,6 @@ MonoBehaviour:
   m_Script: {fileID: 1918862292}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: 1, z: 0}
-  pickCollider: {fileID: 1555314488}
 --- !u!23 &1555314487
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -172809,8 +172581,6 @@ MonoBehaviour:
   m_Script: {fileID: 1918862292}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: 1, z: -1}
-  pickCollider: {fileID: 1621889716}
 --- !u!23 &1621889715
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -182903,21 +182673,9 @@ PrefabInstance:
       value: worldGenerator
       objectReference: {fileID: 0}
     - target: {fileID: 8473585751605843516, guid: c4bd571bb255f2f4eb82cee429040351, type: 3}
-      propertyPath: genDist
-      value: 250
-      objectReference: {fileID: 0}
-    - target: {fileID: 8473585751605843516, guid: c4bd571bb255f2f4eb82cee429040351, type: 3}
-      propertyPath: chunkWidth
-      value: 500
-      objectReference: {fileID: 0}
-    - target: {fileID: 8473585751605843516, guid: c4bd571bb255f2f4eb82cee429040351, type: 3}
       propertyPath: currentChunk
       value: 
       objectReference: {fileID: 1384195203}
-    - target: {fileID: 8473585751605843516, guid: c4bd571bb255f2f4eb82cee429040351, type: 3}
-      propertyPath: TransitionsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 8473585751605843516, guid: c4bd571bb255f2f4eb82cee429040351, type: 3}
       propertyPath: mainChunks.Array.size
       value: 3
@@ -182934,10 +182692,6 @@ PrefabInstance:
       propertyPath: 'mainChunks.Array.data[2]'
       value: 
       objectReference: {fileID: 7614036385077930877, guid: eb5a7292a35acdf4fb03a9a201de7635, type: 3}
-    - target: {fileID: 8473585751605843516, guid: c4bd571bb255f2f4eb82cee429040351, type: 3}
-      propertyPath: 'transitionChunks.Array.data[0]'
-      value: 
-      objectReference: {fileID: 7614036385077930877, guid: 12dd6c5bc42985c48820c410c78980cb, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -184960,8 +184714,6 @@ MonoBehaviour:
   m_Script: {fileID: 1918862292}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 1, y: -1, z: -1}
-  pickCollider: {fileID: 1728640243}
 --- !u!23 &1728640242
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -188956,8 +188708,6 @@ MonoBehaviour:
   m_Script: {fileID: 1918862292}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: -1, y: -1, z: 0}
-  pickCollider: {fileID: 1766219120}
 --- !u!23 &1766219119
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -189735,8 +189485,6 @@ MonoBehaviour:
   m_Script: {fileID: 1918862292}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullThrottleSun.Vehicle.RubiksCubie
-  coord: {x: 0, y: -1, z: 0}
-  pickCollider: {fileID: 1769245726}
 --- !u!23 &1769245725
 MeshRenderer:
   m_ObjectHideFlags: 0
