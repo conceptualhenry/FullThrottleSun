@@ -3,7 +3,8 @@ using UnityEngine;
 namespace FullThrottleSun.Vehicle.Phone
 {
     /// <summary>
-    /// Startup attention: procedural ring + light screen pulse + tiny buzz until the phone is picked up.
+    /// Rings + buzzes while the phone needs attention:
+    /// startup tutorial pickup, and later <see cref="PhoneMode.IncomingCall"/> until grabbed.
     /// </summary>
     [DefaultExecutionOrder(-15)]
     [RequireComponent(typeof(PhoneOS))]
@@ -17,11 +18,11 @@ namespace FullThrottleSun.Vehicle.Phone
         [SerializeField] float pulseSpeed = 6f;
 
         bool waitingForPickup = true;
+        bool active;
         bool ringingBurst;
         float phaseTimer;
         Vector3 restLocalPos;
         AudioClip ringClip;
-
         public bool IsWaitingForPickup => waitingForPickup;
 
         void Awake()
@@ -50,22 +51,77 @@ namespace FullThrottleSun.Vehicle.Phone
         void Start()
         {
             waitingForPickup = true;
+            BeginRinging();
+        }
+
+        void OnEnable()
+        {
+            if (os != null)
+                os.ModeChanged += OnModeChanged;
+        }
+
+        void OnDisable()
+        {
+            if (os != null)
+                os.ModeChanged -= OnModeChanged;
+        }
+
+        void OnModeChanged(PhoneMode mode)
+        {
+            if (mode == PhoneMode.IncomingCall && os != null && !os.IsHeld)
+                BeginRinging();
+            else if (mode != PhoneMode.IncomingCall && !waitingForPickup)
+                StopAttention();
+        }
+
+        void Update()
+        {
+            if (os == null)
+                return;
+
+            // Tutorial: must pick up once to silence and begin lessons.
+            if (waitingForPickup)
+            {
+                if (os.IsHeld)
+                {
+                    waitingForPickup = false;
+                    StopAttention();
+                    return;
+                }
+                TickRingVisual();
+                return;
+            }
+
+            // Later calls: ring while IncomingCall and not held.
+            if (os.Mode == PhoneMode.IncomingCall)
+            {
+                if (os.IsHeld)
+                {
+                    StopAttention();
+                    return;
+                }
+                if (!active)
+                    BeginRinging();
+                TickRingVisual();
+                return;
+            }
+
+            if (active)
+                StopAttention();
+        }
+
+        void BeginRinging()
+        {
+            active = true;
             ringingBurst = true;
             phaseTimer = 0f;
             PlayBurst();
         }
 
-        void Update()
+        void TickRingVisual()
         {
-            if (!waitingForPickup || os == null)
+            if (!active)
                 return;
-
-            // Must pick up to silence and begin the real tutorial flow.
-            if (os.IsHeld)
-            {
-                StopAttention();
-                return;
-            }
 
             phaseTimer += Time.deltaTime;
             float phaseLen = ringingBurst ? ringOnSeconds : ringOffSeconds;
@@ -77,7 +133,6 @@ namespace FullThrottleSun.Vehicle.Phone
                     PlayBurst();
             }
 
-            // Screen stays lit and pulses via alpha kick on the canvas group if present.
             float pulse = ringingBurst ? 1f : 0.55f + 0.2f * Mathf.Sin(Time.time * pulseSpeed);
             var group = os.ScreenCanvas != null ? os.ScreenCanvas.GetComponent<CanvasGroup>() : null;
             if (group != null)
@@ -99,7 +154,7 @@ namespace FullThrottleSun.Vehicle.Phone
 
         void StopAttention()
         {
-            waitingForPickup = false;
+            active = false;
             if (audioSource != null)
                 audioSource.Stop();
             transform.localPosition = restLocalPos;
@@ -126,7 +181,6 @@ namespace FullThrottleSun.Vehicle.Phone
             {
                 float t = i / (float)sampleRate;
                 float env = Mathf.Sin(Mathf.PI * (t / duration));
-                // Dual-tone "phone-ish" buzz.
                 float sample = Mathf.Sin(2f * Mathf.PI * 920f * t) * 0.55f
                                + Mathf.Sin(2f * Mathf.PI * 1400f * t) * 0.35f;
                 data[i] = sample * env * 0.4f;
