@@ -4,7 +4,8 @@ namespace FullThrottleSun.Vehicle.Phone
 {
     /// <summary>
     /// Rings + buzzes while the phone needs attention:
-    /// startup tutorial pickup, and later <see cref="PhoneMode.IncomingCall"/> until grabbed.
+    /// startup tutorial until first pickup; IncomingCall until Answer / Hang up
+    /// (keeps ringing while held — only mode change stops it).
     /// </summary>
     [DefaultExecutionOrder(-15)]
     [RequireComponent(typeof(PhoneOS))]
@@ -22,6 +23,7 @@ namespace FullThrottleSun.Vehicle.Phone
         bool ringingBurst;
         float phaseTimer;
         Vector3 restLocalPos;
+        Transform restParent;
         AudioClip ringClip;
         public bool IsWaitingForPickup => waitingForPickup;
 
@@ -45,6 +47,7 @@ namespace FullThrottleSun.Vehicle.Phone
             audioSource.bypassListenerEffects = true;
 
             ringClip = BuildRingClip();
+            restParent = transform.parent;
             restLocalPos = transform.localPosition;
         }
 
@@ -74,7 +77,7 @@ namespace FullThrottleSun.Vehicle.Phone
 
         void OnModeChanged(PhoneMode mode)
         {
-            if (mode == PhoneMode.IncomingCall && os != null && !os.IsHeld)
+            if (mode == PhoneMode.IncomingCall)
                 BeginRinging();
             else if (mode != PhoneMode.IncomingCall && !waitingForPickup)
                 StopAttention();
@@ -94,21 +97,16 @@ namespace FullThrottleSun.Vehicle.Phone
                     StopAttention();
                     return;
                 }
-                TickRingVisual();
+                TickRing();
                 return;
             }
 
-            // Later calls: ring while IncomingCall and not held.
+            // Incoming: keep ringing (held or not) until Answer / Hang up changes mode.
             if (os.Mode == PhoneMode.IncomingCall)
             {
-                if (os.IsHeld)
-                {
-                    StopAttention();
-                    return;
-                }
                 if (!active)
                     BeginRinging();
-                TickRingVisual();
+                TickRing();
                 return;
             }
 
@@ -124,7 +122,7 @@ namespace FullThrottleSun.Vehicle.Phone
             PlayBurst();
         }
 
-        void TickRingVisual()
+        void TickRing()
         {
             if (!active)
                 return;
@@ -143,6 +141,11 @@ namespace FullThrottleSun.Vehicle.Phone
             var group = os.ScreenCanvas != null ? os.ScreenCanvas.GetComponent<CanvasGroup>() : null;
             if (group != null)
                 group.alpha = pulse;
+
+            // Buzz only while parked on the dash. Grab unparents — writing restLocalPos
+            // then would teleport the phone (and pinned hand) into nowhere.
+            if (!CanBuzzInPlace())
+                return;
 
             if (ringingBurst)
             {
@@ -163,10 +166,20 @@ namespace FullThrottleSun.Vehicle.Phone
             active = false;
             if (audioSource != null)
                 audioSource.Stop();
-            transform.localPosition = restLocalPos;
+            if (CanBuzzInPlace())
+                transform.localPosition = restLocalPos;
             var group = os != null && os.ScreenCanvas != null ? os.ScreenCanvas.GetComponent<CanvasGroup>() : null;
             if (group != null)
                 group.alpha = 1f;
+        }
+
+        bool CanBuzzInPlace()
+        {
+            if (os != null && os.IsHeld)
+                return false;
+            if (restParent == null)
+                return transform.parent != null;
+            return transform.parent == restParent;
         }
 
         void PlayBurst()
