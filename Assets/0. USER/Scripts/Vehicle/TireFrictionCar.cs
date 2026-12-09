@@ -219,11 +219,16 @@ namespace FullThrottleSun.Vehicle
         readonly RaycastHit[] hitBuffer = new RaycastHit[64];
         Contact[] contacts = new Contact[4];
 
+        CarCabinCollisionAnchor cabinAnchor;
+
         void Awake()
         {
             rb = GetComponent<Rigidbody>();
             rb.centerOfMass = centerOfMass;
             steerLimit = maxSteerAngle;
+
+            // Cabin kit must not be part of this drive RB — otherwise a jammed phone/cube shoves the car.
+            cabinAnchor = CarCabinCollisionAnchor.EnsureOn(transform);
 
             foreach (var wheel in wheels)
             {
@@ -284,13 +289,18 @@ namespace FullThrottleSun.Vehicle
             float drive = 0f;
             float brake = brakeInput;
             float throttle = EffectiveThrottle(forwardSpeed);
+            // Phone tutorial: block propulsion until the shifter lesson — gear UI still updates.
+            bool tutorialPark = Phone.PhoneTutorialDirector.Active != null
+                                && Phone.PhoneTutorialDirector.Active.DriveLocked;
+            if (tutorialPark)
+                throttle = 0f;
             switch (autoGear)
             {
                 case AutoGear.Drive:
                     drive = throttle;
                     break;
                 case AutoGear.Reverse:
-                    drive = -throttleInput * reverseTorqueScale;
+                    drive = tutorialPark ? 0f : -throttleInput * reverseTorqueScale;
                     break;
                 default:
                     drive = 0f;
@@ -351,9 +361,16 @@ namespace FullThrottleSun.Vehicle
         /// </summary>
         void IgnoreBodyVsDriveSurface()
         {
-            // Chassis colliders only — not child rigidbodies (Rubik stickers, cans, …).
+            // Chassis + cabin kit vs drive surface. Skip free props (phone / can / cube RBs).
             var bodyCols = GetComponentsInChildren<Collider>(true);
             var surfaces = FindObjectsByType<GroundSurface>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            Rigidbody cabinRb = cabinAnchor != null ? cabinAnchor.CabinBody : null;
+            if (cabinRb == null)
+            {
+                var boxes = transform.Find(CarCabinCollisionAnchor.RootName);
+                if (boxes != null)
+                    cabinRb = boxes.GetComponent<Rigidbody>();
+            }
 
             for (int s = 0; s < surfaces.Length; s++)
             {
@@ -369,9 +386,11 @@ namespace FullThrottleSun.Vehicle
                     var body = bodyCols[b];
                     if (body == null || !body.enabled || body.isTrigger)
                         continue;
-                    // attachedRigidbody is null on static hierarchy under the car RB root —
-                    // those belong to this rb. Skip colliders owned by a different RB.
-                    if (body.attachedRigidbody != null && body.attachedRigidbody != rb)
+                    Rigidbody owner = body.attachedRigidbody;
+                    // Drive body (compound / null) and kinematic cabin kit — not free props.
+                    bool chassis = owner == null || owner == rb;
+                    bool cabin = cabinRb != null && owner == cabinRb;
+                    if (!chassis && !cabin)
                         continue;
                     Physics.IgnoreCollision(body, ground, true);
                 }

@@ -4,11 +4,10 @@ using UnityEngine;
 namespace FullThrottleSun.Vehicle
 {
     /// <summary>
-    /// Free prop grab (soda can, etc.): overlap the hand sphere, then press Grip.
-    /// When several free props (and/or cockpit controls) overlap, <see cref="VrGrabBroker"/>
-    /// awards the grab to whichever surface is closest to the hand centre.
-    /// While held, the object follows the hand (kinematic). On release it becomes a free
-    /// rigidbody with throw velocity so it collides and falls normally.
+    /// Free prop grab (soda can, phone, etc.): overlap the hand sphere, then press Grip.
+    /// While held the prop is kinematic and non-colliding so it cannot shove the car.
+    /// On release it becomes a free rigidbody and only rests on cabin kit colliders
+    /// (chassis contacts are ignored — those would yeet the drive Rigidbody).
     /// </summary>
     [DefaultExecutionOrder(-30)]
     public class HandGrabbable : MonoBehaviour, IHandPinProvider
@@ -87,13 +86,50 @@ namespace FullThrottleSun.Vehicle
                 rb = gameObject.AddComponent<Rigidbody>();
             if (rb != null)
             {
-                // Sit still on the car until first grab; free physics starts on release.
-                // detectCollisions off while parked: a kinematic child RB must not generate
-                // contacts against the road / chassis or it can pin the whole car.
+                // Parked / held: no contacts. Release turns detection back on.
                 rb.isKinematic = true;
                 rb.detectCollisions = false;
                 rb.interpolation = RigidbodyInterpolation.Interpolate;
                 rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+            }
+
+            IgnoreDriveChassisContacts();
+        }
+
+        /// <summary>
+        /// Props may rest on <see cref="CarCabinCollisionAnchor"/> boxes, but must never
+        /// generate contacts against the car's drive Rigidbody compound (hundreds of mesh
+        /// colliders) — that is what launches the whole vehicle when a phone is jammed in.
+        /// </summary>
+        void IgnoreDriveChassisContacts()
+        {
+            var car = GetComponentInParent<TireFrictionCar>();
+            if (car == null)
+                return;
+
+            Rigidbody driveRb = car.GetComponent<Rigidbody>();
+            Transform cabin = car.transform.Find(CarCabinCollisionAnchor.RootName);
+            var mine = GetComponentsInChildren<Collider>(true);
+            var others = car.GetComponentsInChildren<Collider>(true);
+
+            for (int i = 0; i < mine.Length; i++)
+            {
+                Collider a = mine[i];
+                if (a == null)
+                    continue;
+                for (int j = 0; j < others.Length; j++)
+                {
+                    Collider b = others[j];
+                    if (b == null || b == a)
+                        continue;
+                    // Keep colliding with cabin kit so the prop can sit on the dash/seat.
+                    if (cabin != null && (b.transform == cabin || b.transform.IsChildOf(cabin)))
+                        continue;
+                    Rigidbody owner = b.attachedRigidbody;
+                    if (owner != null && owner != driveRb)
+                        continue;
+                    Physics.IgnoreCollision(a, b, true);
+                }
             }
         }
 
@@ -186,7 +222,8 @@ namespace FullThrottleSun.Vehicle
             if (rb != null)
             {
                 rb.isKinematic = true;
-                rb.detectCollisions = true;
+                // Must stay false while held — MovePosition into chassis would torque the car.
+                rb.detectCollisions = false;
                 rb.linearVelocity = Vector3.zero;
                 rb.angularVelocity = Vector3.zero;
             }

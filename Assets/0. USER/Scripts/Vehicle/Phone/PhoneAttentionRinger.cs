@@ -37,12 +37,12 @@ namespace FullThrottleSun.Vehicle.Phone
             }
 
             audioSource.playOnAwake = false;
-            audioSource.spatialBlend = 1f;
-            audioSource.rolloffMode = AudioRolloffMode.Linear;
-            audioSource.minDistance = 0.2f;
-            audioSource.maxDistance = 4f;
+            // 2D so a buried/offset listener still hears the pickup cue.
+            audioSource.spatialBlend = 0f;
             audioSource.loop = false;
-            audioSource.volume = 0.85f;
+            audioSource.volume = 1f;
+            audioSource.mute = false;
+            audioSource.bypassListenerEffects = true;
 
             ringClip = BuildRingClip();
             restLocalPos = transform.localPosition;
@@ -50,6 +50,12 @@ namespace FullThrottleSun.Vehicle.Phone
 
         void Start()
         {
+            if (os != null && os.SkipTutorial)
+            {
+                waitingForPickup = false;
+                return;
+            }
+
             waitingForPickup = true;
             BeginRinging();
         }

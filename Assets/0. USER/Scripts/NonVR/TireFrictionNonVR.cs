@@ -207,11 +207,15 @@ namespace FullThrottleSun.Vehicle
         readonly RaycastHit[] hitBuffer = new RaycastHit[64];
         Contact[] contacts = new Contact[4];
 
+        FullThrottleSun.Vehicle.CarCabinCollisionAnchor cabinAnchor;
+
         void Awake()
         {
             rb = GetComponent<Rigidbody>();
             rb.centerOfMass = centerOfMass;
             steerLimit = maxSteerAngle;
+
+            cabinAnchor = FullThrottleSun.Vehicle.CarCabinCollisionAnchor.EnsureOn(transform);
 
             foreach (var wheel in wheels)
             {
@@ -242,6 +246,13 @@ namespace FullThrottleSun.Vehicle
         {
             var bodyCols = GetComponentsInChildren<Collider>(true);
             var surfaces = FindObjectsByType<GroundSurface>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            Rigidbody cabinRb = cabinAnchor != null ? cabinAnchor.CabinBody : null;
+            if (cabinRb == null)
+            {
+                var boxes = transform.Find(FullThrottleSun.Vehicle.CarCabinCollisionAnchor.RootName);
+                if (boxes != null)
+                    cabinRb = boxes.GetComponent<Rigidbody>();
+            }
 
             for (int s = 0; s < surfaces.Length; s++)
             {
@@ -257,7 +268,10 @@ namespace FullThrottleSun.Vehicle
                     var body = bodyCols[b];
                     if (body == null || !body.enabled || body.isTrigger)
                         continue;
-                    if (body.attachedRigidbody != null && body.attachedRigidbody != rb)
+                    Rigidbody owner = body.attachedRigidbody;
+                    bool chassis = owner == null || owner == rb;
+                    bool cabin = cabinRb != null && owner == cabinRb;
+                    if (!chassis && !cabin)
                         continue;
                     Physics.IgnoreCollision(body, ground, true);
                 }

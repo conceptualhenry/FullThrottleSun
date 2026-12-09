@@ -5,9 +5,11 @@ using UnityEngine;
 namespace FullThrottleSun.Vehicle.Phone
 {
     /// <summary>
-    /// Grip grab is handled by <see cref="HandGrabbable"/>.
-    /// Call controls (while held): A/Primary answer, B/Secondary decline or hang up.
-    /// Tutorial pages advance from <see cref="PhoneTutorialDirector"/>, not from a button.
+    /// While held:
+    /// Tutorial — A next, B previous.
+    /// Incoming — B answer, A hang up / decline.
+    /// In call — A hang up.
+    /// Ready — A/B do nothing.
     /// </summary>
     [DefaultExecutionOrder(-10)]
     [RequireComponent(typeof(PhoneOS))]
@@ -16,8 +18,8 @@ namespace FullThrottleSun.Vehicle.Phone
     {
         [SerializeField] PhoneOS os;
         [SerializeField] HandGrabbable grab;
-        [SerializeField] ControllerButton answerButton = ControllerButton.Primary;
-        [SerializeField] ControllerButton hangUpButton = ControllerButton.Secondary;
+        [SerializeField] ControllerButton buttonA = ControllerButton.Primary;
+        [SerializeField] ControllerButton buttonB = ControllerButton.Secondary;
 
         void Awake()
         {
@@ -33,20 +35,38 @@ namespace FullThrottleSun.Vehicle.Phone
                 return;
 
             ControllerHand hand = grab.HeldHand;
-            bool answer = ButtonDown(answerButton, hand);
-            bool hang = ButtonDown(hangUpButton, hand);
-
-            if (os.Mode == PhoneMode.IncomingCall)
-            {
-                if (answer)
-                    os.AnswerCall();
-                else if (hang)
-                    os.DeclineOrHangUp();
+            bool a = ButtonDown(buttonA, hand);
+            bool b = ButtonDown(buttonB, hand);
+            if (!a && !b)
                 return;
-            }
 
-            if (os.Mode == PhoneMode.InCall && hang)
-                os.DeclineOrHangUp();
+            switch (os.Mode)
+            {
+                case PhoneMode.Tutorial:
+                    if (a)
+                        os.TutorialNext();
+                    else if (b)
+                        os.TutorialPrevious();
+                    break;
+
+                case PhoneMode.IncomingCall:
+                    // Spec: A hang up / decline, B answer.
+                    if (b)
+                        os.AnswerCall();
+                    else if (a)
+                        os.DeclineOrHangUp();
+                    break;
+
+                case PhoneMode.InCall:
+                    if (a)
+                        os.DeclineOrHangUp();
+                    break;
+
+                case PhoneMode.Ready:
+                default:
+                    // After tutorial, A/B idle until a call comes in.
+                    break;
+            }
         }
 
         bool ButtonDown(ControllerButton button, ControllerHand heldHand)
@@ -55,7 +75,6 @@ namespace FullThrottleSun.Vehicle.Phone
                 || VirtualController.GetButtonDown(button, Opposite(heldHand)))
                 return true;
 
-            // Keyboard fallbacks while held.
             if (SettingsMenu.IsOpen || KeyboardBindings.IsListening)
                 return false;
             if (button == ControllerButton.Primary)

@@ -55,6 +55,9 @@ public static class CreateCarCollisionBoxes
             root = rootTf.gameObject;
         }
 
+        // Own kinematic RB: cabin contacts must not shove TireFrictionCar's drive body.
+        FullThrottleSun.Vehicle.CarCabinCollisionAnchor.EnsureOn(car.transform);
+
         Material debugMat = EnsureDebugMaterial();
 
         // Thin shell pieces — approximate cabin interior for phone / drink / cube.

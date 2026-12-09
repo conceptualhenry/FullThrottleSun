@@ -67,7 +67,12 @@ namespace FullThrottleSun.Vehicle
             return true;
         }
 
-        void Awake() => cam = GetComponent<Camera>();
+        void Awake()
+        {
+            cam = GetComponent<Camera>();
+            if (GetComponent<AudioListener>() == null)
+                gameObject.AddComponent<AudioListener>();
+        }
 
         void OnEnable() => Application.onBeforeRender += ApplyHeadPose;
 

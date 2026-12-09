@@ -274,9 +274,13 @@ public static class MigrateCarFromControllerTesting
         if (gearTf == null)
             go.transform.SetParent(dash, false);
 
-        go.transform.localPosition = snap.localPos;
-        go.transform.localRotation = Quaternion.identity;
-        go.transform.localScale = Vector3.one;
+        // Keep FinalWinter's existing GearLabel pose — only seed position when creating new.
+        if (gearTf == null)
+        {
+            go.transform.localPosition = snap.localPos;
+            go.transform.localRotation = Quaternion.identity;
+            go.transform.localScale = Vector3.one;
+        }
 
         var legacy = go.GetComponent<TextMesh>();
         if (legacy != null)
@@ -297,7 +301,7 @@ public static class MigrateCarFromControllerTesting
                 Object.DestroyImmediate(col);
             plate = plateGo.transform;
         }
-        if (plate != null)
+        if (plate != null && gearTf == null)
         {
             plate.localPosition = snap.plateLocalPos;
             plate.localRotation = snap.plateLocalRot;
