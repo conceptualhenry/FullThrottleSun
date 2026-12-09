@@ -93,7 +93,7 @@ namespace FullThrottleSun.Vehicle
         [Tooltip("Reverse torque as a fraction of maxDriveTorque when AutoGear is Reverse.")]
         [Range(0f, 1f)][SerializeField] float reverseTorqueScale = 0.5f;
         [Min(0.1f)][SerializeField] float maxReverseSpeed = 8f;
-        [SerializeField] TireFrictionCar.AutoGear autoGear = TireFrictionCar.AutoGear.Drive;
+        [SerializeField] TireFrictionCar.AutoGear autoGear = TireFrictionCar.AutoGear.Neutral;
         [Tooltip("Idle creep in Drive with no throttle (0..1 of maxDriveTorque). Fades out by driveCreepFadeSpeed.")]
         [Range(0f, 0.4f)] [SerializeField] float driveCreep = 0.12f;
         [Tooltip("Forward speed (m/s) where Drive creep has fully faded.")]

@@ -101,7 +101,7 @@ namespace FullThrottleSun.Vehicle
         [Range(0f, 1f)] [SerializeField] float reverseTorqueScale = 0.5f;
         [Min(0.1f)] [SerializeField] float maxReverseSpeed = 8f;
         [Tooltip("R / N / D. ShiftLever writes this; defaults to Drive so the car still moves without a shifter.")]
-        [SerializeField] AutoGear autoGear = AutoGear.Drive;
+        [SerializeField] AutoGear autoGear = AutoGear.Neutral;
         [Tooltip("Idle creep in Drive with no throttle (0..1 of maxDriveTorque). Fades out by driveCreepFadeSpeed.")]
         [Range(0f, 0.4f)] [SerializeField] float driveCreep = 0.12f;
         [Tooltip("Forward speed (m/s) where Drive creep has fully faded.")]

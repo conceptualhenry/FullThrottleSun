@@ -23903,7 +23903,7 @@ MonoBehaviour:
   maxSpeed: 40
   reverseTorqueScale: 0.5
   maxReverseSpeed: 8
-  autoGear: 1
+  autoGear: 0
   driveCreep: 0.12
   driveCreepFadeSpeed: 4
   brakeTorque: 1200
@@ -103442,10 +103442,10 @@ MonoBehaviour:
   stickThreshold: 0.65
   tiltDegrees: 14
   poseLerp: 12
-  startGear: 1
+  startGear: 0
   held: 0
   heldHand: 0
-  gear: 1
+  gear: 0
 --- !u!23 &1518079066
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -114829,6 +114829,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d0a312fc29153d4aacaadc6b92eaf11, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EventManager
+  phone: {fileID: 0}
+  autoDeclineSeconds: 10
+  answeredCooldownSeconds: 25
+  declinedCooldownSeconds: 8
+  callers:
+  - Mom
+  - Dispatch
+  - Alex
+  - Unknown
   carMDoorMesh: {fileID: 0}
   elementIndex: 2
 --- !u!54 &1651125514

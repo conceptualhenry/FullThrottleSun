@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 namespace FullThrottleSun.Vehicle
@@ -6,6 +7,7 @@ namespace FullThrottleSun.Vehicle
     /// Placeholder speedo + tacho needles. Hierarchy under this object is scene-editable:
     /// drag <c>Speedometer</c> / <c>Tachometer</c> (or this root) in the Scene view.
     /// Materials live at <c>Assets/0. USER/Materials/Dashboard</c> — edit those for color.
+    /// Gear uses world-space TextMeshPro (not Canvas) so cockpit geometry can occlude it.
     /// Speed reads <see cref="TireFrictionCar.SpeedKmh"/>; RPM is faked from gear + throttle + speed.
     /// </summary>
     public class DashboardGauges : MonoBehaviour
@@ -13,7 +15,7 @@ namespace FullThrottleSun.Vehicle
         [SerializeField] TireFrictionCar car;
         [SerializeField] Transform speedNeedle;
         [SerializeField] Transform rpmNeedle;
-        [SerializeField] TextMesh gearLabel;
+        [SerializeField] TextMeshPro gearLabel;
 
         [Header("Speedo")]
         [SerializeField] float maxSpeedKmh = 160f;
@@ -68,7 +70,7 @@ namespace FullThrottleSun.Vehicle
             if (gearLabel == null)
             {
                 var t = transform.Find("GearLabel");
-                if (t != null) gearLabel = t.GetComponent<TextMesh>();
+                if (t != null) gearLabel = t.GetComponent<TextMeshPro>();
             }
         }
 

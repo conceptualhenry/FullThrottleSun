@@ -5,8 +5,9 @@ using UnityEngine;
 namespace FullThrottleSun.Vehicle.Phone
 {
     /// <summary>
-    /// While the phone is held: Interact (Secondary / B-Y, or keyboard Secondary) advances to the next page.
-    /// Grab stays on Grip via <see cref="HandGrabbable"/>.
+    /// Grip grab is handled by <see cref="HandGrabbable"/>.
+    /// Call controls (while held): A/Primary answer, B/Secondary decline or hang up.
+    /// Tutorial pages advance from <see cref="PhoneTutorialDirector"/>, not from a button.
     /// </summary>
     [DefaultExecutionOrder(-10)]
     [RequireComponent(typeof(PhoneOS))]
@@ -15,7 +16,8 @@ namespace FullThrottleSun.Vehicle.Phone
     {
         [SerializeField] PhoneOS os;
         [SerializeField] HandGrabbable grab;
-        [SerializeField] ControllerButton interactButton = ControllerButton.Secondary;
+        [SerializeField] ControllerButton answerButton = ControllerButton.Primary;
+        [SerializeField] ControllerButton hangUpButton = ControllerButton.Secondary;
 
         void Awake()
         {
@@ -31,15 +33,36 @@ namespace FullThrottleSun.Vehicle.Phone
                 return;
 
             ControllerHand hand = grab.HeldHand;
-            bool pressed = VirtualController.GetButtonDown(interactButton, hand)
-                           || VirtualController.GetButtonDown(interactButton, Opposite(hand));
+            bool answer = ButtonDown(answerButton, hand);
+            bool hang = ButtonDown(hangUpButton, hand);
 
-            // Keyboard Secondary also counts while held (Left Shift by default).
-            if (!pressed && !SettingsMenu.IsOpen && !KeyboardBindings.IsListening)
-                pressed = KeyboardBindings.WasPressedThisFrame(KeyboardAction.Secondary);
+            if (os.Mode == PhoneMode.IncomingCall)
+            {
+                if (answer)
+                    os.AnswerCall();
+                else if (hang)
+                    os.DeclineOrHangUp();
+                return;
+            }
 
-            if (pressed)
-                os.NextPage();
+            if (os.Mode == PhoneMode.InCall && hang)
+                os.DeclineOrHangUp();
+        }
+
+        bool ButtonDown(ControllerButton button, ControllerHand heldHand)
+        {
+            if (VirtualController.GetButtonDown(button, heldHand)
+                || VirtualController.GetButtonDown(button, Opposite(heldHand)))
+                return true;
+
+            // Keyboard fallbacks while held.
+            if (SettingsMenu.IsOpen || KeyboardBindings.IsListening)
+                return false;
+            if (button == ControllerButton.Primary)
+                return KeyboardBindings.WasPressedThisFrame(KeyboardAction.Handbrake);
+            if (button == ControllerButton.Secondary)
+                return KeyboardBindings.WasPressedThisFrame(KeyboardAction.Secondary);
+            return false;
         }
 
         static ControllerHand Opposite(ControllerHand hand)
