@@ -5,7 +5,7 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/_MidtermBuild.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 0
@@ -14,6 +14,12 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/Radio.unity
     guid: 24ac1af230427a74abee8c7061566c82
+  - enabled: 1
+    path: Assets/Scenes/MenuEndScreen.unity
+    guid: a3ff0365f10b64a4cbfe77b3cf1007c9
+  - enabled: 1
+    path: Assets/Scenes/_FinalWinterBuild.unity
+    guid: 56a3ea492f4d37d4fbf0da9cd4ab4d79
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2f2717520f83647438baedde88a6e250, type: 3}
     com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: b33dac90610bf56448ea8827dc622758, type: 2}

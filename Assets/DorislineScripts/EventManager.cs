@@ -9,41 +9,54 @@ public class EventManager : MonoBehaviour
 {
     private Action[] actions;
 
+    [Header("Cooldown Variables for Phone")]
+    public float cooldownDuration = 5f;
+    private float cooldownTimer;
+
     public MeshRenderer carMDoorMesh;
     public int elementIndex = 3;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        actions = new Action[] { Phone, Glove, Window };
+        actions = new Action[] { TriggerPhoneEvent, Glove, Window };
     }
 
     // Update is called once per frame
     void Update()
     {
         //Set actions to invoke after a random set of time
-        //int rand = UnityEngine.Random.Range(0, actions.Length);
-        //actions[rand]?.Invoke();
+        int rand = UnityEngine.Random.Range(0, actions.Length);
+        actions[rand]?.Invoke();
+
+        if (cooldownTimer > 0)
+        {
+            cooldownTimer -= Time.deltaTime;
+        }
     }
 
-    void Phone()
+    void TriggerPhoneEvent()
     {
         Debug.Log("Phone Ringing");
 
         //phone rings
         // In VR if the player picks up the phone it is considered an answer but if they don't pick it up after 10 seconds it declines
-
-        if (Keyboard.current.qKey.wasPressedThisFrame)
+        if (cooldownTimer <= 0)
         {
-            //answer
-            //Might need to add a cooldown to this function if they answer the call
+            if (Keyboard.current.qKey.wasPressedThisFrame)
+            {
+                //answer
+                Debug.Log("Call was answered");
+            }
+            if (Keyboard.current.eKey.wasPressedThisFrame)
+            {
+                //decline
+                Debug.Log("Call was declined");
+                //auto decline after 10 seconds 
+                //They call repeatedly to annoy you
+            }
         }
-        if (Keyboard.current.eKey.wasPressedThisFrame)
-        {
-            //decline
-            //auto decline after 10 seconds 
-            //They call repeatedly to annoy you
-        }
+        
     }
 
     void Glove()
