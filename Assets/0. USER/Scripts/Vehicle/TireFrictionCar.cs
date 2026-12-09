@@ -394,6 +394,19 @@ namespace FullThrottleSun.Vehicle
                         continue;
                     Physics.IgnoreCollision(body, ground, true);
                 }
+
+                // Cabin unparents for MovePosition follow — include its colliders explicitly.
+                if (cabinAnchor != null)
+                {
+                    var cabinCols = cabinAnchor.GetComponentsInChildren<Collider>(true);
+                    for (int c = 0; c < cabinCols.Length; c++)
+                    {
+                        var body = cabinCols[c];
+                        if (body == null || !body.enabled || body.isTrigger)
+                            continue;
+                        Physics.IgnoreCollision(body, ground, true);
+                    }
+                }
             }
 
             // Do NOT auto-ignore a scene object named "Ground".

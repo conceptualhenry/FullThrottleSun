@@ -3,56 +3,87 @@ using UnityEngine;
 namespace FullThrottleSun.Vehicle
 {
     /// <summary>
-    /// Puts <c>CarCollisionBoxes</c> on its own kinematic Rigidbody so cabin contacts
-    /// never shove <see cref="TireFrictionCar"/>'s body. Pose still follows the Car parent.
-    /// Ignores cabin vs chassis so the kit cannot self-collide and bury the car.
+    /// Cabin kit on its own kinematic Rigidbody so contacts never shove the drive body.
+    /// Unparents and <see cref="Rigidbody.MovePosition"/>-follows the car each FixedUpdate —
+    /// parenting alone teleports colliders and lets small props tunnel out while driving.
     /// </summary>
     [DisallowMultipleComponent]
     public class CarCabinCollisionAnchor : MonoBehaviour
     {
         public const string RootName = "CarCollisionBoxes";
 
+        [SerializeField] Transform followTarget;
+        [SerializeField] Vector3 localPosition;
+        [SerializeField] Quaternion localRotation = Quaternion.identity;
+
         Rigidbody cabinRb;
 
         public Rigidbody CabinBody => cabinRb;
+        public Transform FollowTarget => followTarget;
 
         void Awake() => Apply();
 
-        void OnValidate()
-        {
-            if (!Application.isPlaying)
-                Apply();
-        }
-
         public void Apply()
         {
+            if (followTarget == null && transform.parent != null)
+                followTarget = transform.parent;
+
+            if (followTarget != null && transform.parent == followTarget)
+            {
+                localPosition = transform.localPosition;
+                localRotation = transform.localRotation;
+                // Only unparent at runtime — editor hierarchy stays under the car.
+                if (Application.isPlaying)
+                    transform.SetParent(null, true);
+            }
+
             cabinRb = GetComponent<Rigidbody>();
             if (cabinRb == null)
                 cabinRb = gameObject.AddComponent<Rigidbody>();
 
             cabinRb.isKinematic = true;
             cabinRb.useGravity = false;
-            cabinRb.collisionDetectionMode = CollisionDetectionMode.Discrete;
-            cabinRb.interpolation = RigidbodyInterpolation.None;
+            cabinRb.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
+            cabinRb.interpolation = RigidbodyInterpolation.Interpolate;
             cabinRb.detectCollisions = true;
 
+            SyncPose(immediate: true);
             IgnoreCabinVsChassis();
         }
 
-        /// <summary>
-        /// Cabin used to be compound colliders on the drive RB (no self-hit).
-        /// Splitting it off without this ignore makes PhysX shove the car into the ground.
-        /// Free props (phone / can / cube) keep colliding with the cabin.
-        /// </summary>
-        void IgnoreCabinVsChassis()
+        void FixedUpdate()
         {
-            Transform car = transform.parent;
-            if (car == null)
+            SyncPose(immediate: false);
+        }
+
+        void SyncPose(bool immediate)
+        {
+            if (followTarget == null || cabinRb == null)
                 return;
 
-            Rigidbody driveRb = car.GetComponent<Rigidbody>();
+            Vector3 worldPos = followTarget.TransformPoint(localPosition);
+            Quaternion worldRot = followTarget.rotation * localRotation;
+            if (immediate)
+            {
+                transform.SetPositionAndRotation(worldPos, worldRot);
+                cabinRb.position = worldPos;
+                cabinRb.rotation = worldRot;
+            }
+            else
+            {
+                cabinRb.MovePosition(worldPos);
+                cabinRb.MoveRotation(worldRot);
+            }
+        }
+
+        void IgnoreCabinVsChassis()
+        {
+            if (followTarget == null)
+                return;
+
+            Rigidbody driveRb = followTarget.GetComponent<Rigidbody>();
             var cabinCols = GetComponentsInChildren<Collider>(true);
-            var carCols = car.GetComponentsInChildren<Collider>(true);
+            var carCols = followTarget.GetComponentsInChildren<Collider>(true);
 
             for (int i = 0; i < cabinCols.Length; i++)
             {
@@ -69,7 +100,6 @@ namespace FullThrottleSun.Vehicle
                         continue;
 
                     Rigidbody owner = other.attachedRigidbody;
-                    // Chassis only: drive RB compound (or null under the car before a child RB exists).
                     if (owner != null && owner != driveRb)
                         continue;
 
@@ -78,19 +108,38 @@ namespace FullThrottleSun.Vehicle
             }
         }
 
-        /// <summary>Ensure Car/CarCollisionBoxes is a kinematic cabin body (runtime + editor repair).</summary>
         public static CarCabinCollisionAnchor EnsureOn(Transform car)
         {
             if (car == null)
                 return null;
 
+            // May already be unparented from a previous Play session in edit mode — search both.
             Transform root = car.Find(RootName);
-            if (root == null)
+            CarCabinCollisionAnchor anchor = null;
+            if (root != null)
+                anchor = root.GetComponent<CarCabinCollisionAnchor>();
+            if (anchor == null)
+            {
+                var all = Object.FindObjectsByType<CarCabinCollisionAnchor>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+                for (int i = 0; i < all.Length; i++)
+                {
+                    if (all[i] != null && all[i].followTarget == car)
+                    {
+                        anchor = all[i];
+                        break;
+                    }
+                    if (all[i] != null && all[i].name == RootName && anchor == null)
+                        anchor = all[i];
+                }
+            }
+
+            if (anchor == null && root != null)
+                anchor = root.gameObject.AddComponent<CarCabinCollisionAnchor>();
+            if (anchor == null)
                 return null;
 
-            var anchor = root.GetComponent<CarCabinCollisionAnchor>();
-            if (anchor == null)
-                anchor = root.gameObject.AddComponent<CarCabinCollisionAnchor>();
+            if (anchor.followTarget == null)
+                anchor.followTarget = car;
             anchor.Apply();
             return anchor;
         }

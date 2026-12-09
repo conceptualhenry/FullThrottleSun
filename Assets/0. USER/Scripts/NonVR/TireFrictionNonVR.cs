@@ -275,6 +275,18 @@ namespace FullThrottleSun.Vehicle
                         continue;
                     Physics.IgnoreCollision(body, ground, true);
                 }
+
+                if (cabinAnchor != null)
+                {
+                    var cabinCols = cabinAnchor.GetComponentsInChildren<Collider>(true);
+                    for (int c = 0; c < cabinCols.Length; c++)
+                    {
+                        var body = cabinCols[c];
+                        if (body == null || !body.enabled || body.isTrigger)
+                            continue;
+                        Physics.IgnoreCollision(body, ground, true);
+                    }
+                }
             }
 
         }

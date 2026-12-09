@@ -108,7 +108,26 @@ namespace FullThrottleSun.Vehicle
                 return;
 
             Rigidbody driveRb = car.GetComponent<Rigidbody>();
-            Transform cabin = car.transform.Find(CarCabinCollisionAnchor.RootName);
+            // Cabin unparents at runtime for MovePosition follow — Find under car may miss it.
+            Transform cabin = null;
+            var cabinAnchor = car.GetComponentInChildren<CarCabinCollisionAnchor>(true);
+            if (cabinAnchor == null)
+            {
+                var all = Object.FindObjectsByType<CarCabinCollisionAnchor>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+                for (int i = 0; i < all.Length; i++)
+                {
+                    if (all[i] != null && all[i].FollowTarget == car.transform)
+                    {
+                        cabinAnchor = all[i];
+                        break;
+                    }
+                }
+            }
+            if (cabinAnchor != null)
+                cabin = cabinAnchor.transform;
+            else
+                cabin = car.transform.Find(CarCabinCollisionAnchor.RootName);
+
             var mine = GetComponentsInChildren<Collider>(true);
             var others = car.GetComponentsInChildren<Collider>(true);
 
@@ -261,6 +280,26 @@ namespace FullThrottleSun.Vehicle
             rb.isKinematic = false;
             rb.detectCollisions = true;
             Vector3 v = Vector3.ClampMagnitude(throwVelocity * throwVelocityScale, maxThrowSpeed);
+            // Match car motion when releasing in/near the cabin so the prop does not
+            // inherit only hand jitter and slam through the floor relative to the car.
+            var car = Object.FindFirstObjectByType<TireFrictionCar>();
+            if (car != null)
+            {
+                Rigidbody carRb = car.GetComponent<Rigidbody>();
+                if (carRb != null)
+                {
+                    Vector3 carVel = carRb.linearVelocity;
+                    Vector3 toCar = transform.position - car.transform.position;
+                    if (toCar.sqrMagnitude < 4f * 4f)
+                    {
+                        Vector3 relative = v - carVel;
+                        if (relative.sqrMagnitude < 1.5f * 1.5f)
+                            v = carVel + relative * 0.35f;
+                        else
+                            v = carVel + relative;
+                    }
+                }
+            }
             rb.linearVelocity = v;
             rb.angularVelocity = throwAngularVelocity * throwAngularScale;
         }

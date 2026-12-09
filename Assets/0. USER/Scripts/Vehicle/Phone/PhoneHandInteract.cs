@@ -5,15 +5,14 @@ using UnityEngine;
 namespace FullThrottleSun.Vehicle.Phone
 {
     /// <summary>
-    /// While held:
-    /// Tutorial — A next, B previous.
-    /// Incoming — B answer, A hang up / decline.
-    /// In call — A hang up.
-    /// Ready — A/B do nothing.
+    /// Grab hand-off like <see cref="RubiksCubeInteract"/>: either hand can take the phone,
+    /// and releasing one hand while the other is gripping + touching transfers the hold.
+    /// While held: Tutorial A/B pages; Incoming B answer / A hang up; InCall A hang up.
     /// </summary>
-    [DefaultExecutionOrder(-10)]
     [RequireComponent(typeof(PhoneOS))]
     [RequireComponent(typeof(HandGrabbable))]
+    // Before HandGrabbable (-30) so hold can transfer before a physics drop.
+    [DefaultExecutionOrder(-40)]
     public class PhoneHandInteract : MonoBehaviour
     {
         [SerializeField] PhoneOS os;
@@ -31,7 +30,41 @@ namespace FullThrottleSun.Vehicle.Phone
 
         void Update()
         {
-            if (os == null || grab == null || !grab.IsHeld)
+            if (grab == null)
+                return;
+
+            TryHandOff();
+            TickButtons();
+        }
+
+        /// <summary>
+        /// 1) Holding hand released Grip, other still Grip + touching → transfer.
+        /// 2) Other hand Grip-down while touching while held → steal / alternate hand.
+        /// </summary>
+        void TryHandOff()
+        {
+            if (!grab.IsHeld)
+                return;
+
+            ControllerHand hold = grab.HeldHand;
+            ControllerHand other = Opposite(hold);
+
+            // Release-transfer (same as Rubik).
+            if (!VrGrip.IsHeld(hold))
+            {
+                if (VrGrip.IsHeld(other) && HandTouchesPhone(other))
+                    grab.TryForceGrab(other);
+                return;
+            }
+
+            // Alternate: other hand presses Grip while overlapping the phone.
+            if (VrGrip.IsDown(other) && HandTouchesPhone(other))
+                grab.TryForceGrab(other);
+        }
+
+        void TickButtons()
+        {
+            if (os == null || !grab.IsHeld)
                 return;
 
             ControllerHand hand = grab.HeldHand;
@@ -50,7 +83,6 @@ namespace FullThrottleSun.Vehicle.Phone
                     break;
 
                 case PhoneMode.IncomingCall:
-                    // Spec: A hang up / decline, B answer.
                     if (b)
                         os.AnswerCall();
                     else if (a)
@@ -61,12 +93,16 @@ namespace FullThrottleSun.Vehicle.Phone
                     if (a)
                         os.DeclineOrHangUp();
                     break;
-
-                case PhoneMode.Ready:
-                default:
-                    // After tutorial, A/B idle until a call comes in.
-                    break;
             }
+        }
+
+        bool HandTouchesPhone(ControllerHand hand)
+        {
+            if (!VrGrip.TryGetHand(hand, out VRHand vrHand) || vrHand.GrabCollider == null)
+                return false;
+            if (!VrGrip.TryGetWorldPose(hand, out Vector3 pos, out Quaternion rot))
+                return false;
+            return grab.TouchesHand(pos, rot, vrHand.GrabCollider);
         }
 
         bool ButtonDown(ControllerButton button, ControllerHand heldHand)
