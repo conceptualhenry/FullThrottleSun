@@ -16,8 +16,8 @@ public class TimerManager : MonoBehaviour
     private bool isFadingOut = false;
     private float startIntensity = 0f;
 
-    public TextMeshProUGUI reasonText;
-    public GameObject lostScreen;
+    //public TextMeshProUGUI reasonText;
+    //public GameObject lostScreen;
 
     [Header("Vignette Effect Settings")]
     [Tooltip("Duration of Fading In/Out Effect")]
@@ -35,11 +35,14 @@ public class TimerManager : MonoBehaviour
     private bool hotTemp;
     private bool coldTemp;
 
+    private ViolationTracker violationTracker;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        violationTracker = FindAnyObjectByType<ViolationTracker>();
         StartCoroutine(StartTimerClock());
-        lostScreen.SetActive(false);
+        //lostScreen.SetActive(false);
     }
 
     // Update is called once per frame
@@ -101,7 +104,8 @@ public class TimerManager : MonoBehaviour
             if (energyTimer <= 0)
             {
                 stopTimer = true;
-                lostScreen.SetActive(true);
+                //lostScreen.SetActive(true);
+                violationTracker.currentViolations++;
                 //reasonText.text = "Falling asleep at the wheel";
                 yield break;
             }

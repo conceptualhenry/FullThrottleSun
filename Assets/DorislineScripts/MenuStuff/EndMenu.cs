@@ -24,7 +24,7 @@ public class Menus : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(violationTracker.currentViolations == 4)
+        if(violationTracker.currentViolations == 3)
         {
             ShowEnd();
         }
