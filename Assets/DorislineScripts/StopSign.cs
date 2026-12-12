@@ -18,9 +18,6 @@ public class StopSign : MonoBehaviour
     public GameObject theLine;
     private bool carStopped;
 
-    //[Header("Reason Variables")]
-    //public TextMeshProUGUI reasonText;
-    //public GameObject lostScreen;
     private ViolationTracker violationTracker;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -106,13 +103,9 @@ public class StopSign : MonoBehaviour
             //lostScreen.SetActive(true);
             //reasonText.text = "Failure to stop.";
             violationTracker.currentViolations++;
+            violationTracker.AddViolations(1, this);
             Debug.Log("violation detected!");
-
-            /*if(violationTracker.currentViolations == violationTracker.maxViolations)
-            {
-                reasonText.text = "Failure to stop.";
-            }
-            */
+            
         }
     }
 }

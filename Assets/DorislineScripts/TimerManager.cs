@@ -105,7 +105,8 @@ public class TimerManager : MonoBehaviour
             {
                 stopTimer = true;
                 //lostScreen.SetActive(true);
-                violationTracker.currentViolations++;
+                //violationTracker.currentViolations++;
+                violationTracker.AddViolations(1, this);
                 //reasonText.text = "Falling asleep at the wheel";
                 yield break;
             }
