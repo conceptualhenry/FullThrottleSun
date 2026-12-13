@@ -1,4 +1,6 @@
+using System;
 using TMPro;
+using UnityEditor.AssetImporters;
 using UnityEngine;
 
 public class ViolationTracker : MonoBehaviour
@@ -11,46 +13,30 @@ public class ViolationTracker : MonoBehaviour
     public GameObject copPrefab;
     public Transform player;
     public float speed;
-    public float distance = 15f;
+    public float distance = 25f;
     private GameObject copInstance;
-    private bool copSpawned = false;
-
-    [Header("Cooldown Variables for Violations")]
-    public float cooldownDuration = 5f;
-    private float cooldownTimer;
-
-    [Header("MPH Scripts")]
-    public WorldGen worldGen;
-    public CarUIManager carUIManager;
+    private bool copSpawned;
 
     [Header("Violation Text")]
+    public TextMeshProUGUI violations;
     public TextMeshProUGUI reasonText;
+
+    private MonoBehaviour lastViolation;
+    public string offense;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        copSpawned = false;
+        SpawnCop();
         currentViolations = 0;
+        violations.text = $"Violations: {currentViolations}";
     }
 
     // Update is called once per frame
     void Update()
     {
         Debug.Log($"Violations: {currentViolations}");
-        //Debug.Log($"{worldGen.currentChunk.GetSpeedLimit()}");
-
-        if(cooldownTimer > 0)
-        {
-            cooldownTimer -= Time.deltaTime;
-        }
-
-        CheckSpeedLimit();
-
-        if(currentViolations == 1 && !copSpawned)
-        {
-            //Spawn Cop
-            SpawnCop();
-        }
+        violations.text = $"Violations: {currentViolations}";
 
         if(copSpawned)
         {
@@ -61,49 +47,53 @@ public class ViolationTracker : MonoBehaviour
             }
             
             
-            if(currentViolations == 2)
+            if(currentViolations == 1)
             {
-                distance = 10f;
+                distance = 20f;
                 if (currentDistance > distance)
                 {
                     copInstance.transform.position = Vector3.MoveTowards(copInstance.transform.position, player.transform.position, speed * Time.deltaTime);
                 }
             }
-            else if(currentViolations == 3)
+            else if(currentViolations == 2)
             {
-                distance = 5f;
+                distance = 15f;
                 if (currentDistance > distance)
                 {
                     copInstance.transform.position = Vector3.MoveTowards(copInstance.transform.position, player.transform.position, speed * Time.deltaTime);
                 }
             }
-            else if( currentViolations == 4)
+            else if( currentViolations == 3)
             {
                 //end game
             }
         }
     }
-    
-    void CheckSpeedLimit()
+
+    public void AddViolations(int score, MonoBehaviour script)
     {
-        if(cooldownTimer <= 0)
+        currentViolations += score;
+        lastViolation = script;
+
+        if(currentViolations >= 3)
         {
-            if (carUIManager.milesDriven > worldGen.currentChunk.GetSpeedLimit())
+            if (lastViolation is StopSign)
             {
-                //cooldown
-                cooldownTimer = cooldownDuration;
-                currentViolations += 1;
-                
+                offense = "Running a stop sign";
+                Debug.Log("Violation came from stop sign");
+            }
+            else if (lastViolation is SpeedCheck)
+            {
+                offense = "Speeding";
+                Debug.Log("Violation came from speed check");
+            }
+            else if (lastViolation is TimerManager)
+            {
+                offense = "Falling asleep at the wheel";
+                Debug.Log("Violation came from falling asleep");
             }
         }
 
-        /*
-        if(currentViolations == maxViolations)
-        {
-            reasonText.text = "Speeding";
-        }
-        */
-        
     }
     
 
