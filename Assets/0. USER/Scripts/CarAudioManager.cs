@@ -32,11 +32,11 @@ public class CarAudioManager : MonoBehaviour
 
         //accel parameter setup
         EngineED.getParameterDescriptionByName("Acceleration", out tempPD);
-        enginePID_MPH = tempPD.id;
+        enginePID_accel = tempPD.id;
 
         //accel parameter setup
         EngineED.getParameterDescriptionByName("Brake", out tempPD);
-        enginePID_MPH = tempPD.id;
+        enginePID_brake = tempPD.id;
 
         engineInstance.start();
     }
