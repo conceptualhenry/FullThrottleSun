@@ -29,7 +29,7 @@ public class EventManager : MonoBehaviour
 
     [Header("Random events (optional)")]
     [SerializeField] bool runRandomEvents = true;
-    [SerializeField] float randomEventInterval = 20f;
+    [SerializeField] float randomEventInterval = 45f;
     float randomEventTimer;
     Action[] actions;
     bool tutorialUnlocked;
