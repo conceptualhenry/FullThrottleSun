@@ -1,11 +1,12 @@
+using FMODUnity;
 using UnityEngine;
 
 namespace FullThrottleSun.Vehicle.Phone
 {
     /// <summary>
-    /// Rings + buzzes while the phone needs attention:
-    /// startup tutorial until first pickup; IncomingCall until Answer / Hang up
-    /// (keeps ringing while held — only mode change stops it).
+    /// Rings while tutorial pickup or IncomingCall (until Answer / Hang up).
+    /// Audio follows project norms: optional FMOD one-shot (like radio transitions),
+    /// else non-spatial <see cref="AudioSource"/> like <see cref="SteeringHorn"/>.
     /// </summary>
     [DefaultExecutionOrder(-15)]
     [RequireComponent(typeof(PhoneOS))]
@@ -13,6 +14,9 @@ namespace FullThrottleSun.Vehicle.Phone
     {
         [SerializeField] PhoneOS os;
         [SerializeField] AudioSource audioSource;
+        [Tooltip("Optional FMOD ring (e.g. short UI blip). Uses PlayOneShot at the phone.")]
+        [SerializeField] EventReference fmodRingEvent;
+        [SerializeField] AudioClip ringClip;
         [SerializeField] float ringOnSeconds = 0.35f;
         [SerializeField] float ringOffSeconds = 0.45f;
         [SerializeField] float buzzAmount = 0.0018f;
@@ -24,13 +28,19 @@ namespace FullThrottleSun.Vehicle.Phone
         float phaseTimer;
         Vector3 restLocalPos;
         Transform restParent;
-        AudioClip ringClip;
         public bool IsWaitingForPickup => waitingForPickup;
 
         void Awake()
         {
             if (os == null)
                 os = GetComponent<PhoneOS>();
+            EnsureAudio();
+            restParent = transform.parent;
+            restLocalPos = transform.localPosition;
+        }
+
+        void EnsureAudio()
+        {
             if (audioSource == null)
             {
                 audioSource = GetComponent<AudioSource>();
@@ -39,16 +49,15 @@ namespace FullThrottleSun.Vehicle.Phone
             }
 
             audioSource.playOnAwake = false;
-            // 2D so a buried/offset listener still hears the pickup cue.
             audioSource.spatialBlend = 0f;
             audioSource.loop = false;
             audioSource.volume = 1f;
             audioSource.mute = false;
             audioSource.bypassListenerEffects = true;
+            audioSource.priority = 80;
 
-            ringClip = BuildRingClip();
-            restParent = transform.parent;
-            restLocalPos = transform.localPosition;
+            if (ringClip == null)
+                ringClip = Resources.Load<AudioClip>("PhoneRing");
         }
 
         void Start()
@@ -88,7 +97,6 @@ namespace FullThrottleSun.Vehicle.Phone
             if (os == null)
                 return;
 
-            // Tutorial: must pick up once to silence and begin lessons.
             if (waitingForPickup)
             {
                 if (os.IsHeld)
@@ -101,7 +109,6 @@ namespace FullThrottleSun.Vehicle.Phone
                 return;
             }
 
-            // Incoming: keep ringing (held or not) until Answer / Hang up changes mode.
             if (os.Mode == PhoneMode.IncomingCall)
             {
                 if (!active)
@@ -142,8 +149,6 @@ namespace FullThrottleSun.Vehicle.Phone
             if (group != null)
                 group.alpha = pulse;
 
-            // Buzz only while parked on the dash. Grab unparents — writing restLocalPos
-            // then would teleport the phone (and pinned hand) into nowhere.
             if (!CanBuzzInPlace())
                 return;
 
@@ -184,17 +189,33 @@ namespace FullThrottleSun.Vehicle.Phone
 
         void PlayBurst()
         {
-            if (audioSource == null || ringClip == null)
+            if (!fmodRingEvent.IsNull)
+            {
+                RuntimeManager.PlayOneShot(fmodRingEvent, transform.position);
                 return;
-            audioSource.PlayOneShot(ringClip, 1f);
+            }
+
+            if (audioSource == null)
+                return;
+
+            if (ringClip != null)
+            {
+                if (ringClip.loadState == AudioDataLoadState.Unloaded)
+                    ringClip.LoadAudioData();
+                audioSource.PlayOneShot(ringClip, 1f);
+                return;
+            }
+
+            // Same pattern as SteeringHorn fallback when no asset is assigned.
+            audioSource.PlayOneShot(BuildFallbackClip(), 0.85f);
         }
 
-        static AudioClip BuildRingClip()
+        static AudioClip BuildFallbackClip()
         {
             const int sampleRate = 44100;
             const float duration = 0.32f;
             int count = Mathf.CeilToInt(sampleRate * duration);
-            var clip = AudioClip.Create("PhoneAttentionRing", count, 1, sampleRate, false);
+            var clip = AudioClip.Create("PhoneRingFallback", count, 1, sampleRate, false);
             var data = new float[count];
             for (int i = 0; i < count; i++)
             {

@@ -28,10 +28,11 @@ public class EventManager : MonoBehaviour
     public int elementIndex = 3;
 
     [Header("Random events (optional)")]
-    [SerializeField] bool runRandomEvents;
+    [SerializeField] bool runRandomEvents = true;
     [SerializeField] float randomEventInterval = 20f;
     float randomEventTimer;
     Action[] actions;
+    bool tutorialUnlocked;
 
     [Header("Debug")]
     [Tooltip("1–0 force-trigger events for testing (skips tutorial gate + cooldown).")]
@@ -54,12 +55,23 @@ public class EventManager : MonoBehaviour
         TickIncomingTimeout();
         TickDebugKeys();
 
-        // Random distractions only after the phone tutorial is finished.
+        // Random distractions only after the player has picked up the phone
+        // and finished every tutorial slide.
         ResolvePhone();
         if (!runRandomEvents || actions == null || actions.Length == 0)
             return;
         if (phone == null || !phone.TutorialFinished)
+        {
+            tutorialUnlocked = false;
+            randomEventTimer = randomEventInterval;
             return;
+        }
+        if (!tutorialUnlocked)
+        {
+            tutorialUnlocked = true;
+            randomEventTimer = randomEventInterval;
+            return;
+        }
 
         randomEventTimer -= Time.deltaTime;
         if (randomEventTimer > 0f)

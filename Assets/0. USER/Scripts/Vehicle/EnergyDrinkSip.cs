@@ -3,14 +3,14 @@ using UnityEngine;
 namespace FullThrottleSun.Vehicle
 {
     /// <summary>
-    /// While the energy drink can is held near the head camera, refill
-    /// <see cref="SleepTimer"/> via <see cref="SleepTimer.RestartTimer"/>.
-    /// Uses a distance check (not physics triggers) so kinematic hand-follow still counts.
+    /// While the energy drink can is held near the head camera, refill sleep energy
+    /// (<see cref="SleepTimer"/> and/or Dorisline <see cref="TimerManager"/>).
     /// </summary>
     [RequireComponent(typeof(HandGrabbable))]
     public class EnergyDrinkSip : MonoBehaviour
     {
         [SerializeField] SleepTimer sleepTimer;
+        [SerializeField] TimerManager timerManager;
         [SerializeField] HandGrabbable grab;
         [SerializeField] Transform head;
         [SerializeField] float sipRadius = 0.28f;
@@ -22,9 +22,16 @@ namespace FullThrottleSun.Vehicle
         {
             if (grab == null)
                 grab = GetComponent<HandGrabbable>();
+            ResolveSleepSystems();
+            ResolveHead();
+        }
+
+        void ResolveSleepSystems()
+        {
             if (sleepTimer == null)
                 sleepTimer = FindAnyObjectByType<SleepTimer>(FindObjectsInactive.Include);
-            ResolveHead();
+            if (timerManager == null)
+                timerManager = FindAnyObjectByType<TimerManager>(FindObjectsInactive.Include);
         }
 
         void ResolveHead()
@@ -64,12 +71,15 @@ namespace FullThrottleSun.Vehicle
             if ((transform.position - head.position).sqrMagnitude > reach * reach)
                 return;
 
-            if (sleepTimer == null)
-                sleepTimer = FindAnyObjectByType<SleepTimer>(FindObjectsInactive.Include);
-            if (sleepTimer == null)
+            ResolveSleepSystems();
+            if (sleepTimer == null && timerManager == null)
                 return;
 
-            sleepTimer.RestartTimer();
+            if (sleepTimer != null)
+                sleepTimer.RestartTimer();
+            if (timerManager != null)
+                timerManager.RestartSleepTimer();
+
             nextSipTime = Time.time + Mathf.Max(0.1f, cooldown);
         }
 
