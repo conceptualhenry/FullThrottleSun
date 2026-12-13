@@ -51,21 +51,21 @@ MonoBehaviour:
       Data2: 1077732784
       Data3: 834575286
       Data4: 1805792936
-    Path: event:/RadioTransition
+    Path: event:/Radio/RadioTransition
   Voice:
     Guid:
       Data1: -760930841
       Data2: 1191990469
       Data3: -336856676
       Data4: -8046202
-    Path: event:/TheDriveVoice
+    Path: event:/Radio/TheDriveVoice
   Music:
     Guid:
       Data1: -622746478
       Data2: 1191434584
       Data3: -809433932
       Data4: -1192715474
-    Path: event:/TheDriveMusic
+    Path: event:/Radio/TheDriveMusic
 --- !u!114 &5721412474418338584
 MonoBehaviour:
   m_ObjectHideFlags: 0
