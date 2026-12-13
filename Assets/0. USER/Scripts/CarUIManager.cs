@@ -10,8 +10,8 @@ public class CarUIManager : MonoBehaviour
     public float mph = 0;
     float mphScalar = 1.75f;
 
-    [SerializeField] TextMeshProUGUI milesDisplay;
-    [SerializeField] TextMeshProUGUI mphDisplay;
+    [SerializeField] TMP_Text milesDisplay;
+    [SerializeField] TMP_Text mphDisplay;
 
     TireFrictionCar engine;
 

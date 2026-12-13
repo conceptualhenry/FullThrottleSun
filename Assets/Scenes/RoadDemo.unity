@@ -49170,7 +49170,9 @@ MonoBehaviour:
   maxSpeed: 40
   reverseTorqueScale: 0.5
   maxReverseSpeed: 8
-  autoGear: 1
+  autoGear: 0
+  driveCreep: 0.12
+  driveCreepFadeSpeed: 4
   brakeTorque: 1200
   handbrakeTorque: 3000
   antiLockBrakes: 1
@@ -52566,6 +52568,7 @@ MonoBehaviour:
   car: {fileID: 888362378}
   speedNeedle: {fileID: 1827501699}
   rpmNeedle: {fileID: 1672753402}
+  gearLabel: {fileID: 0}
   maxSpeedKmh: 160
   speedNeedleMinAngle: 120
   speedNeedleMaxAngle: -120
@@ -52574,6 +52577,9 @@ MonoBehaviour:
   rpmNeedleMinAngle: 120
   rpmNeedleMaxAngle: -120
   needleSmooth: 10
+  gearColorDrive: {r: 0.35, g: 0.95, b: 0.45, a: 1}
+  gearColorNeutral: {r: 0.95, g: 0.9, b: 0.35, a: 1}
+  gearColorReverse: {r: 0.95, g: 0.35, b: 0.3, a: 1}
 --- !u!1 &946088864
 GameObject:
   m_ObjectHideFlags: 0
@@ -96464,10 +96470,10 @@ MonoBehaviour:
   stickThreshold: 0.65
   tiltDegrees: 14
   poseLerp: 12
-  startGear: 1
+  startGear: 0
   held: 0
   heldHand: 0
-  gear: 1
+  gear: 0
 --- !u!23 &1929498021
 MeshRenderer:
   m_ObjectHideFlags: 0

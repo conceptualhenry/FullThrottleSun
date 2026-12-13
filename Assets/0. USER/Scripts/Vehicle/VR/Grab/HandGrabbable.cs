@@ -4,11 +4,10 @@ using UnityEngine;
 namespace FullThrottleSun.Vehicle
 {
     /// <summary>
-    /// Free prop grab (soda can, etc.): overlap the hand sphere, then press Grip.
-    /// When several free props (and/or cockpit controls) overlap, <see cref="VrGrabBroker"/>
-    /// awards the grab to whichever surface is closest to the hand centre.
-    /// While held, the object follows the hand (kinematic). On release it becomes a free
-    /// rigidbody with throw velocity so it collides and falls normally.
+    /// Free prop grab (soda can, phone, etc.): overlap the hand sphere, then press Grip.
+    /// While held the prop is kinematic and non-colliding so it cannot shove the car.
+    /// On release it becomes a free rigidbody and only rests on cabin kit colliders
+    /// (chassis contacts are ignored — those would yeet the drive Rigidbody).
     /// </summary>
     [DefaultExecutionOrder(-30)]
     public class HandGrabbable : MonoBehaviour, IHandPinProvider
@@ -87,13 +86,69 @@ namespace FullThrottleSun.Vehicle
                 rb = gameObject.AddComponent<Rigidbody>();
             if (rb != null)
             {
-                // Sit still on the car until first grab; free physics starts on release.
-                // detectCollisions off while parked: a kinematic child RB must not generate
-                // contacts against the road / chassis or it can pin the whole car.
+                // Parked / held: no contacts. Release turns detection back on.
                 rb.isKinematic = true;
                 rb.detectCollisions = false;
                 rb.interpolation = RigidbodyInterpolation.Interpolate;
                 rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+            }
+
+            IgnoreDriveChassisContacts();
+        }
+
+        /// <summary>
+        /// Props may rest on <see cref="CarCabinCollisionAnchor"/> boxes, but must never
+        /// generate contacts against the car's drive Rigidbody compound (hundreds of mesh
+        /// colliders) — that is what launches the whole vehicle when a phone is jammed in.
+        /// </summary>
+        void IgnoreDriveChassisContacts()
+        {
+            var car = GetComponentInParent<TireFrictionCar>();
+            if (car == null)
+                return;
+
+            Rigidbody driveRb = car.GetComponent<Rigidbody>();
+            // Cabin unparents at runtime for MovePosition follow — Find under car may miss it.
+            Transform cabin = null;
+            var cabinAnchor = car.GetComponentInChildren<CarCabinCollisionAnchor>(true);
+            if (cabinAnchor == null)
+            {
+                var all = Object.FindObjectsByType<CarCabinCollisionAnchor>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+                for (int i = 0; i < all.Length; i++)
+                {
+                    if (all[i] != null && all[i].FollowTarget == car.transform)
+                    {
+                        cabinAnchor = all[i];
+                        break;
+                    }
+                }
+            }
+            if (cabinAnchor != null)
+                cabin = cabinAnchor.transform;
+            else
+                cabin = car.transform.Find(CarCabinCollisionAnchor.RootName);
+
+            var mine = GetComponentsInChildren<Collider>(true);
+            var others = car.GetComponentsInChildren<Collider>(true);
+
+            for (int i = 0; i < mine.Length; i++)
+            {
+                Collider a = mine[i];
+                if (a == null)
+                    continue;
+                for (int j = 0; j < others.Length; j++)
+                {
+                    Collider b = others[j];
+                    if (b == null || b == a)
+                        continue;
+                    // Keep colliding with cabin kit so the prop can sit on the dash/seat.
+                    if (cabin != null && (b.transform == cabin || b.transform.IsChildOf(cabin)))
+                        continue;
+                    Rigidbody owner = b.attachedRigidbody;
+                    if (owner != null && owner != driveRb)
+                        continue;
+                    Physics.IgnoreCollision(a, b, true);
+                }
             }
         }
 
@@ -186,7 +241,8 @@ namespace FullThrottleSun.Vehicle
             if (rb != null)
             {
                 rb.isKinematic = true;
-                rb.detectCollisions = true;
+                // Must stay false while held — MovePosition into chassis would torque the car.
+                rb.detectCollisions = false;
                 rb.linearVelocity = Vector3.zero;
                 rb.angularVelocity = Vector3.zero;
             }
@@ -224,6 +280,26 @@ namespace FullThrottleSun.Vehicle
             rb.isKinematic = false;
             rb.detectCollisions = true;
             Vector3 v = Vector3.ClampMagnitude(throwVelocity * throwVelocityScale, maxThrowSpeed);
+            // Match car motion when releasing in/near the cabin so the prop does not
+            // inherit only hand jitter and slam through the floor relative to the car.
+            var car = Object.FindFirstObjectByType<TireFrictionCar>();
+            if (car != null)
+            {
+                Rigidbody carRb = car.GetComponent<Rigidbody>();
+                if (carRb != null)
+                {
+                    Vector3 carVel = carRb.linearVelocity;
+                    Vector3 toCar = transform.position - car.transform.position;
+                    if (toCar.sqrMagnitude < 4f * 4f)
+                    {
+                        Vector3 relative = v - carVel;
+                        if (relative.sqrMagnitude < 1.5f * 1.5f)
+                            v = carVel + relative * 0.35f;
+                        else
+                            v = carVel + relative;
+                    }
+                }
+            }
             rb.linearVelocity = v;
             rb.angularVelocity = throwAngularVelocity * throwAngularScale;
         }

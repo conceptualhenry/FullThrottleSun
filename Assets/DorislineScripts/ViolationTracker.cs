@@ -1,4 +1,6 @@
+using System;
 using TMPro;
+using UnityEditor.AssetImporters;
 using UnityEngine;
 
 public class ViolationTracker : MonoBehaviour
@@ -15,17 +17,12 @@ public class ViolationTracker : MonoBehaviour
     private GameObject copInstance;
     private bool copSpawned;
 
-    [Header("Cooldown Variables for Violations")]
-    public float cooldownDuration = 5f;
-    private float cooldownTimer;
-
-    [Header("MPH Scripts")]
-    public WorldGen worldGen;
-    public CarUIManager carUIManager;
-
     [Header("Violation Text")]
     public TextMeshProUGUI violations;
     public TextMeshProUGUI reasonText;
+
+    private MonoBehaviour lastViolation;
+    public string offense;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -40,22 +37,6 @@ public class ViolationTracker : MonoBehaviour
     {
         Debug.Log($"Violations: {currentViolations}");
         violations.text = $"Violations: {currentViolations}";
-        //Debug.Log($"{worldGen.currentChunk.GetSpeedLimit()}");
-
-        if (cooldownTimer > 0)
-        {
-            cooldownTimer -= Time.deltaTime;
-        }
-
-        CheckSpeedLimit();
-
-        /*
-        if(currentViolations == 1 && !copSpawned)
-        {
-            //Spawn Cop
-            SpawnCop();
-        }
-        */
 
         if(copSpawned)
         {
@@ -88,27 +69,31 @@ public class ViolationTracker : MonoBehaviour
             }
         }
     }
-    
-    void CheckSpeedLimit()
+
+    public void AddViolations(int score, MonoBehaviour script)
     {
-        if(cooldownTimer <= 0)
+        currentViolations += score;
+        lastViolation = script;
+
+        if(currentViolations >= 3)
         {
-            if (carUIManager.milesDriven > worldGen.currentChunk.GetSpeedLimit())
+            if (lastViolation is StopSign)
             {
-                //cooldown
-                cooldownTimer = cooldownDuration;
-                currentViolations += 1;
-                
+                offense = "Running a stop sign";
+                Debug.Log("Violation came from stop sign");
+            }
+            else if (lastViolation is SpeedCheck)
+            {
+                offense = "Speeding";
+                Debug.Log("Violation came from speed check");
+            }
+            else if (lastViolation is TimerManager)
+            {
+                offense = "Falling asleep at the wheel";
+                Debug.Log("Violation came from falling asleep");
             }
         }
 
-        /*
-        if(currentViolations == maxViolations)
-        {
-            reasonText.text = "Speeding";
-        }
-        */
-        
     }
     
 

@@ -30,7 +30,7 @@ namespace FullThrottleSun.Vehicle
         [SerializeField] float poseLerp = 14f;
 
         [Header("Start")]
-        [SerializeField] TireFrictionCar.AutoGear startGear = TireFrictionCar.AutoGear.Drive;
+        [SerializeField] TireFrictionCar.AutoGear startGear = TireFrictionCar.AutoGear.Neutral;
 
         [Header("Debug")]
         [SerializeField] bool held;

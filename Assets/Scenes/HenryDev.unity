@@ -4284,6 +4284,7 @@ MonoBehaviour:
   milesDriven: 0
   mph: 0
   milesDisplay: {fileID: 0}
+  mphDisplay: {fileID: 0}
 --- !u!95 &1366149793
 Animator:
   serializedVersion: 7
@@ -4389,7 +4390,7 @@ MonoBehaviour:
   maxSpeed: 60
   reverseTorqueScale: 0.5
   maxReverseSpeed: 8
-  autoGear: 1
+  autoGear: 0
   driveCreep: 0.12
   driveCreepFadeSpeed: 4
   brakeTorque: 1200
@@ -6169,7 +6170,7 @@ MonoBehaviour:
   maxSpeed: 60
   reverseTorqueScale: 0.5
   maxReverseSpeed: 8
-  autoGear: 1
+  autoGear: 0
   driveCreep: 0.12
   driveCreepFadeSpeed: 4
   brakeTorque: 1200
@@ -6334,6 +6335,7 @@ MonoBehaviour:
   milesDriven: 0
   mph: 0
   milesDisplay: {fileID: 0}
+  mphDisplay: {fileID: 0}
 --- !u!1 &1815859081
 GameObject:
   m_ObjectHideFlags: 0

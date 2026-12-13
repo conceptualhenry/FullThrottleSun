@@ -1,55 +1,69 @@
-using System.Collections.Generic;
 using FullThrottleSun.Vehicle;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace FullThrottleSun.Vehicle.Phone
 {
+    public enum PhoneMode
+    {
+        Tutorial,
+        Ready,
+        IncomingCall,
+        InCall
+    }
+
     /// <summary>
-    /// Display-only phone: no on-screen buttons. Grip picks it up; interact advances pages.
+    /// Phone screen: tutorial sprites while held (A next / B prev), then call sprites.
+    /// Random events stay locked until every tutorial page has been advanced past.
     /// </summary>
     [DefaultExecutionOrder(-20)]
     [RequireComponent(typeof(HandGrabbable))]
     public class PhoneOS : MonoBehaviour
     {
-        [System.Serializable]
-        public struct Page
-        {
-            public string title;
-            [TextArea(2, 8)] public string body;
-        }
-
         [SerializeField] HandGrabbable grab;
         [SerializeField] Canvas screenCanvas;
         [SerializeField] CanvasGroup screenGroup;
         [SerializeField] RectTransform screenRoot;
-        [SerializeField] Text titleText;
-        [SerializeField] Text bodyText;
-        [SerializeField] Text pageIndexText;
+        [SerializeField] Image contentImage;
+        [SerializeField] Text statusText;
+
+        [Header("Tutorial slides (A next, B previous)")]
+        [SerializeField] Sprite[] tutorialPages;
+
+        [Header("Call screens")]
+        [Tooltip("Shown on IncomingCall — phone icon + A hang up / B answer.")]
+        [SerializeField] Sprite incomingCallSprite;
+        [Tooltip("Optional. Falls back to incomingCallSprite while connected.")]
+        [SerializeField] Sprite inCallSprite;
+        [SerializeField] Sprite readyIdleSprite;
+
+        [Header("Flow")]
+        [SerializeField] bool skipTutorial;
         [SerializeField] float dimDelay = 2f;
         [SerializeField] float litAlpha = 1f;
-        [SerializeField] float dimAlpha = 0.18f;
-        [SerializeField] Page[] pages =
-        {
-            new Page { title = "Home", body = "Full Throttle Sun\n\nHold Grip to carry.\nPress Interact for next page." },
-            new Page { title = "Map", body = "Stub map\n\nYou are here.\n(Navigation comes later.)" },
-            new Page { title = "Phone", body = "Contacts\n\nAlex\nSam\nJordan\nMom\nRoadside" },
-            new Page { title = "Settings", body = "Settings\n\nVolume — local only\nBrightness — local only\n(Not wired yet.)" },
-            new Page { title = "Music", body = "Now Playing\n\nNight Drive\n\nStub playlist." },
-        };
+        [SerializeField] float dimAlpha = 0.15f;
 
-        int pageIndex;
-        float releasedAt = -999f;
-        bool wasHeld;
+        PhoneMode mode = PhoneMode.Tutorial;
+        int tutorialIndex;
+        bool tutorialCompleted;
         bool built;
+        bool wasHeld;
+        float releasedAt = -999f;
+        string callCaller = "Unknown Caller";
 
+        public bool SkipTutorial => skipTutorial;
         public Canvas ScreenCanvas => screenCanvas;
         public RectTransform ScreenRoot => screenRoot;
-        public bool IsLit => screenGroup != null && screenGroup.alpha >= litAlpha * 0.9f;
         public bool IsHeld => grab != null && grab.IsHeld;
         public HandGrabbable Grab => grab;
-        public int PageIndex => pageIndex;
-        public int PageCount => pages != null ? pages.Length : 0;
+        public PhoneMode Mode => mode;
+        public int TutorialIndex => tutorialIndex;
+        public int TutorialCount => tutorialPages != null ? tutorialPages.Length : 0;
+        /// <summary>True once the player finishes every tutorial slide (or skip is on).</summary>
+        public bool TutorialFinished => tutorialCompleted || skipTutorial;
+
+        public event System.Action<PhoneMode> ModeChanged;
+        public event System.Action TutorialCompleted;
 
         void Awake()
         {
@@ -60,16 +74,45 @@ namespace FullThrottleSun.Vehicle.Phone
         void Start()
         {
             EnsureUi();
-            ShowPage(0);
-            SetLit(false);
+            if (skipTutorial || TutorialCount == 0)
+            {
+                tutorialCompleted = true;
+                SetMode(PhoneMode.Ready);
+                SetScreenVisible(false);
+                return;
+            }
+
+            tutorialIndex = 0;
+            tutorialCompleted = false;
+            SetMode(PhoneMode.Tutorial);
+            // Ringing on dash — hide slides until grabbed.
+            SetScreenVisible(false);
         }
 
         void Update()
         {
             EnsureUi();
+
             bool held = IsHeld;
-            if (held)
+            if (mode == PhoneMode.Tutorial)
             {
+                // Slides only while held.
+                SetScreenVisible(held);
+                if (held)
+                {
+                    RefreshContent();
+                    SetLit(true);
+                }
+            }
+            else if (mode == PhoneMode.IncomingCall || mode == PhoneMode.InCall)
+            {
+                SetScreenVisible(true);
+                SetLit(true);
+            }
+            else if (held)
+            {
+                SetScreenVisible(readyIdleSprite != null);
+                RefreshContent();
                 SetLit(true);
                 releasedAt = -999f;
             }
@@ -79,36 +122,152 @@ namespace FullThrottleSun.Vehicle.Phone
             }
             else if (releasedAt > 0f && Time.time - releasedAt >= dimDelay)
             {
-                ShowPage(0);
-                SetLit(false);
+                SetScreenVisible(false);
                 releasedAt = -999f;
             }
 
             wasHeld = held;
         }
 
-        public void NextPage()
+        public void TutorialNext()
         {
-            EnsureUi();
-            if (pages == null || pages.Length == 0)
+            if (mode != PhoneMode.Tutorial || !IsHeld)
                 return;
-            ShowPage((pageIndex + 1) % pages.Length);
+            if (TutorialCount <= 0)
+            {
+                FinishTutorial();
+                return;
+            }
+
+            if (tutorialIndex >= TutorialCount - 1)
+            {
+                FinishTutorial();
+                return;
+            }
+
+            tutorialIndex++;
+            RefreshContent();
+        }
+
+        public void TutorialPrevious()
+        {
+            if (mode != PhoneMode.Tutorial || !IsHeld)
+                return;
+            if (tutorialIndex <= 0)
+                return;
+            tutorialIndex--;
+            RefreshContent();
+        }
+
+        void FinishTutorial()
+        {
+            if (tutorialCompleted)
+                return;
+            tutorialCompleted = true;
+            SetMode(PhoneMode.Ready);
+            SetScreenVisible(false);
+            TutorialCompleted?.Invoke();
+        }
+
+        public void BeginIncomingCall(string caller)
+        {
+            if (!TutorialFinished || mode == PhoneMode.InCall || mode == PhoneMode.IncomingCall)
+                return;
+            StartIncomingCall(caller);
+        }
+
+        /// <summary>Debug / test: start a call even if the tutorial is not finished.</summary>
+        public void ForceIncomingCall(string caller)
+        {
+            if (mode == PhoneMode.IncomingCall || mode == PhoneMode.InCall)
+                DeclineOrHangUp();
+            StartIncomingCall(caller);
+        }
+
+        void StartIncomingCall(string caller)
+        {
+            callCaller = string.IsNullOrEmpty(caller) ? "Unknown Caller" : caller;
+            SetMode(PhoneMode.IncomingCall);
+            SetScreenVisible(true);
             SetLit(true);
         }
 
-        public void ShowPage(int index)
+        public void AnswerCall()
+        {
+            if (mode != PhoneMode.IncomingCall)
+                return;
+            SetMode(PhoneMode.InCall);
+            SetScreenVisible(true);
+            SetLit(true);
+        }
+
+        public void DeclineOrHangUp()
+        {
+            if (mode == PhoneMode.IncomingCall || mode == PhoneMode.InCall)
+            {
+                SetMode(PhoneMode.Ready);
+                SetScreenVisible(IsHeld && readyIdleSprite != null);
+            }
+        }
+
+        public void SetMode(PhoneMode next)
+        {
+            if (mode == next && built)
+            {
+                RefreshContent();
+                return;
+            }
+
+            mode = next;
+            RefreshContent();
+            ModeChanged?.Invoke(mode);
+        }
+
+        void RefreshContent()
         {
             EnsureUi();
-            if (pages == null || pages.Length == 0)
+            if (contentImage == null)
                 return;
-            pageIndex = Mathf.Clamp(index, 0, pages.Length - 1);
-            var page = pages[pageIndex];
-            if (titleText != null)
-                titleText.text = page.title;
-            if (bodyText != null)
-                bodyText.text = page.body;
-            if (pageIndexText != null)
-                pageIndexText.text = $"{pageIndex + 1} / {pages.Length}";
+
+            Sprite sprite = null;
+            string status = "";
+
+            switch (mode)
+            {
+                case PhoneMode.Tutorial:
+                    if (tutorialPages != null && tutorialPages.Length > 0)
+                    {
+                        sprite = tutorialPages[Mathf.Clamp(tutorialIndex, 0, tutorialPages.Length - 1)];
+                        status = (tutorialIndex + 1) + " / " + TutorialCount + "  A next · B back";
+                    }
+                    break;
+                case PhoneMode.IncomingCall:
+                    sprite = incomingCallSprite;
+                    status = callCaller + "\nA hang up · B answer";
+                    break;
+                case PhoneMode.InCall:
+                    sprite = inCallSprite != null ? inCallSprite : incomingCallSprite;
+                    status = callCaller + "\nA hang up";
+                    break;
+                default:
+                    sprite = readyIdleSprite;
+                    status = "";
+                    break;
+            }
+
+            contentImage.enabled = sprite != null;
+            contentImage.sprite = sprite;
+            contentImage.color = sprite != null ? Color.white : new Color(0.08f, 0.09f, 0.1f, 1f);
+
+            if (statusText != null)
+            {
+                // Hide footer when a full instructional sprite is present (except page index in tutorial).
+                bool showStatus = mode == PhoneMode.Tutorial
+                                  || (mode == PhoneMode.IncomingCall && incomingCallSprite == null)
+                                  || (mode == PhoneMode.InCall && inCallSprite == null && incomingCallSprite == null);
+                statusText.enabled = showStatus && !string.IsNullOrEmpty(status);
+                statusText.text = status;
+            }
         }
 
         void SetLit(bool lit)
@@ -120,27 +279,48 @@ namespace FullThrottleSun.Vehicle.Phone
             screenGroup.blocksRaycasts = false;
         }
 
-        void EnsureUi()
+        void SetScreenVisible(bool visible)
         {
-            if (built)
-                return;
-
-            Transform existing = transform.Find("Screen");
-            if (existing != null)
-                DestroyImmediate(existing.gameObject);
-
-            built = true;
-            PhoneUIFactory.Build(this, out screenCanvas, out screenGroup, out screenRoot, out titleText, out bodyText, out pageIndexText);
+            if (screenCanvas != null)
+                screenCanvas.enabled = visible;
+            if (screenGroup != null)
+                screenGroup.alpha = visible ? litAlpha : 0f;
         }
 
-        internal void BindBuiltUi(Canvas canvas, CanvasGroup group, RectTransform root, Text title, Text body, Text pageLabel)
+        void EnsureUi()
+        {
+            if (built && screenCanvas != null && contentImage != null)
+                return;
+
+            // Prefer the scene object under Phone/Screen (editable in Hierarchy).
+            if (screenCanvas != null && contentImage != null)
+            {
+                built = true;
+                return;
+            }
+
+            if (PhoneUIFactory.TryBindExisting(this, out screenCanvas, out screenGroup, out screenRoot, out contentImage, out statusText))
+            {
+                built = true;
+                return;
+            }
+
+            built = true;
+            PhoneUIFactory.Build(this, out screenCanvas, out screenGroup, out screenRoot, out contentImage, out statusText);
+        }
+
+        internal void BindBuiltUi(
+            Canvas canvas,
+            CanvasGroup group,
+            RectTransform root,
+            Image content,
+            Text status)
         {
             screenCanvas = canvas;
             screenGroup = group;
             screenRoot = root;
-            titleText = title;
-            bodyText = body;
-            pageIndexText = pageLabel;
+            contentImage = content;
+            statusText = status;
         }
     }
 }

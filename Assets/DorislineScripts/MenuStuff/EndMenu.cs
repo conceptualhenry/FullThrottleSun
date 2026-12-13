@@ -19,6 +19,7 @@ public class Menus : MonoBehaviour
     void Start()
     {
         UnshowEnd();
+        Time.timeScale = 1f;
     }
 
     // Update is called once per frame
@@ -33,7 +34,8 @@ public class Menus : MonoBehaviour
     public void ShowEnd()
     {
         endScreen.SetActive(true);
-        reasonText.text = "The Offense: ";
+        Time.timeScale = 0f;
+        reasonText.text = "The Offense: " + violationTracker.offense;
         milesDriven.text = "Miles Driven: " + carUIManager.milesDriven;
     }
 
@@ -46,5 +48,6 @@ public class Menus : MonoBehaviour
     {
         SceneManager.LoadScene("_FinalWinterBuild");
         endScreen.SetActive(false);
+        Time.timeScale = 1f;
     }
 }

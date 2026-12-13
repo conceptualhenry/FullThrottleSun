@@ -1,15 +1,20 @@
 #if UNITY_EDITOR
 using FullThrottleSun.Vehicle;
+using TMPro;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 /// <summary>
 /// Builds editable dashboard gauges under Car. Materials are real assets so
 /// color/position changes in the Scene view survive Play Mode and reloads.
+/// Gear readout is world-space TextMeshPro (no Canvas) with depth testing.
 /// </summary>
 public static class CreateDashboardGauges
 {
     const string MatFolder = "Assets/0. USER/Materials/Dashboard";
+    const string GearMatPath = MatFolder + "/Gauge_GearLabel.mat";
+    const string FontPath = "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset";
 
     [MenuItem("Tools/Dashboard Gauges/Create Or Repair On Car")]
     public static void CreateOrRepair()
@@ -24,6 +29,7 @@ public static class CreateDashboardGauges
         EnsureMaterialAssets();
         var dialMat = AssetDatabase.LoadAssetAtPath<Material>(MatFolder + "/Gauge_Dial.mat");
         var needleMat = AssetDatabase.LoadAssetAtPath<Material>(MatFolder + "/Gauge_Needle.mat");
+        var gearMat = AssetDatabase.LoadAssetAtPath<Material>(GearMatPath);
 
         Transform rootTf = car.transform.Find("DashboardGauges");
         GameObject root;
@@ -43,7 +49,7 @@ public static class CreateDashboardGauges
 
         Transform speedPivot = EnsureGauge(root.transform, "Speedometer", new Vector3(0.09f, 0f, 0f), dialMat, needleMat, created);
         Transform rpmPivot = EnsureGauge(root.transform, "Tachometer", new Vector3(-0.09f, 0f, 0f), dialMat, needleMat, created);
-        TextMesh gearLabel = EnsureGearLabel(root.transform, created);
+        TextMeshPro gearLabel = EnsureGearLabel(root.transform, dialMat, gearMat, created);
 
         var dash = root.GetComponent<DashboardGauges>();
         if (dash == null)
@@ -93,6 +99,7 @@ public static class CreateDashboardGauges
 
         EnsureMat("Gauge_Dial.mat", new Color(0.12f, 0.12f, 0.14f), 0.25f);
         EnsureMat("Gauge_Needle.mat", new Color(0.85f, 0.12f, 0.1f), 0.4f);
+        EnsureGearLabelMaterial();
         AssetDatabase.SaveAssets();
     }
 
@@ -110,6 +117,49 @@ public static class CreateDashboardGauges
         mat = new Material(lit) { name = System.IO.Path.GetFileNameWithoutExtension(fileName) };
         ApplyColor(mat, color, smooth);
         AssetDatabase.CreateAsset(mat, path);
+    }
+
+    static void EnsureGearLabelMaterial()
+    {
+        var existing = AssetDatabase.LoadAssetAtPath<Material>(GearMatPath);
+        if (existing != null)
+        {
+            ConfigureGearMaterial(existing);
+            EditorUtility.SetDirty(existing);
+            return;
+        }
+
+        var font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FontPath);
+        Material source = font != null ? font.material : null;
+        Shader shader = Shader.Find("TextMeshPro/Distance Field");
+        if (shader == null)
+            shader = Shader.Find("TextMeshPro/Mobile/Distance Field");
+
+        Material mat;
+        if (source != null)
+            mat = new Material(source) { name = "Gauge_GearLabel" };
+        else if (shader != null)
+            mat = new Material(shader) { name = "Gauge_GearLabel" };
+        else
+            return;
+
+        ConfigureGearMaterial(mat);
+        AssetDatabase.CreateAsset(mat, GearMatPath);
+    }
+
+    static void ConfigureGearMaterial(Material mat)
+    {
+        if (mat == null)
+            return;
+
+        // Depth-tested geometry pass — not Overlay / GUI, so dash / windshield can cover it.
+        if (mat.HasProperty("_ZTestMode"))
+            mat.SetFloat("_ZTestMode", (float)CompareFunction.LessEqual);
+        mat.renderQueue = (int)RenderQueue.Transparent;
+        if (mat.HasProperty("_CullMode"))
+            mat.SetFloat("_CullMode", (float)CullMode.Off);
+        if (mat.HasProperty("_FaceColor"))
+            mat.SetColor("_FaceColor", Color.white);
     }
 
     static void ApplyColor(Material m, Color c, float smooth)
@@ -176,7 +226,7 @@ public static class CreateDashboardGauges
         return pivotTf;
     }
 
-    static TextMesh EnsureGearLabel(Transform parent, bool forceDefaults)
+    static TextMeshPro EnsureGearLabel(Transform parent, Material plateMat, Material gearMat, bool forceDefaults)
     {
         Transform tf = parent.Find("GearLabel");
         GameObject go;
@@ -195,19 +245,47 @@ public static class CreateDashboardGauges
                 go.transform.localPosition = new Vector3(0.2f, 0f, -0.01f);
         }
 
-        var text = go.GetComponent<TextMesh>();
-        if (text == null)
-            text = go.AddComponent<TextMesh>();
+        // Strip legacy always-on-top TextMesh / GUI font renderer.
+        var legacy = go.GetComponent<TextMesh>();
+        if (legacy != null)
+            Object.DestroyImmediate(legacy);
 
-        text.text = "D";
-        text.fontSize = 64;
-        text.characterSize = 0.012f;
-        text.anchor = TextAnchor.MiddleCenter;
-        text.alignment = TextAlignment.Center;
-        text.color = new Color(0.35f, 0.95f, 0.45f);
-        text.fontStyle = FontStyle.Bold;
-        EditorUtility.SetDirty(text);
-        return text;
+        EnsurePrimitive(go.transform, "Plate", PrimitiveType.Cylinder,
+            new Vector3(0f, 0f, 0.004f), Quaternion.Euler(90f, 0f, 0f), new Vector3(0.055f, 0.003f, 0.055f), plateMat);
+
+        var tmp = go.GetComponent<TextMeshPro>();
+        if (tmp == null)
+            tmp = go.AddComponent<TextMeshPro>();
+
+        var font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FontPath);
+        if (font != null)
+            tmp.font = font;
+        if (gearMat != null)
+            tmp.fontSharedMaterial = gearMat;
+
+        tmp.text = "N";
+        tmp.fontSize = 0.14f;
+        tmp.alignment = TextAlignmentOptions.Center;
+        tmp.color = new Color(0.95f, 0.9f, 0.35f);
+        tmp.fontStyle = FontStyles.Bold;
+        tmp.textWrappingMode = TextWrappingModes.NoWrap;
+        tmp.overflowMode = TextOverflowModes.Overflow;
+        tmp.extraPadding = true;
+        tmp.rectTransform.sizeDelta = new Vector2(0.18f, 0.18f);
+        tmp.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+
+        // Same depth-tested world mesh stack as the dials — not Overlay / Canvas.
+        var renderer = go.GetComponent<MeshRenderer>();
+        if (renderer != null)
+        {
+            renderer.shadowCastingMode = ShadowCastingMode.Off;
+            renderer.receiveShadows = false;
+            renderer.sortingOrder = 0;
+        }
+
+        EditorUtility.SetDirty(tmp);
+        EditorUtility.SetDirty(go);
+        return tmp;
     }
 
     static void EnsurePrimitive(
