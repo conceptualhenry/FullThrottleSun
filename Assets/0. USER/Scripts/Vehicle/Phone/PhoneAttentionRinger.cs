@@ -195,38 +195,12 @@ namespace FullThrottleSun.Vehicle.Phone
                 return;
             }
 
-            if (audioSource == null)
+            if (audioSource == null || ringClip == null)
                 return;
 
-            if (ringClip != null)
-            {
-                if (ringClip.loadState == AudioDataLoadState.Unloaded)
-                    ringClip.LoadAudioData();
-                audioSource.PlayOneShot(ringClip, 1f);
-                return;
-            }
-
-            // Same pattern as SteeringHorn fallback when no asset is assigned.
-            audioSource.PlayOneShot(BuildFallbackClip(), 0.85f);
-        }
-
-        static AudioClip BuildFallbackClip()
-        {
-            const int sampleRate = 44100;
-            const float duration = 0.32f;
-            int count = Mathf.CeilToInt(sampleRate * duration);
-            var clip = AudioClip.Create("PhoneRingFallback", count, 1, sampleRate, false);
-            var data = new float[count];
-            for (int i = 0; i < count; i++)
-            {
-                float t = i / (float)sampleRate;
-                float env = Mathf.Sin(Mathf.PI * (t / duration));
-                float sample = Mathf.Sin(2f * Mathf.PI * 920f * t) * 0.55f
-                               + Mathf.Sin(2f * Mathf.PI * 1400f * t) * 0.35f;
-                data[i] = sample * env * 0.4f;
-            }
-            clip.SetData(data, 0);
-            return clip;
+            if (ringClip.loadState == AudioDataLoadState.Unloaded)
+                ringClip.LoadAudioData();
+            audioSource.PlayOneShot(ringClip, 1f);
         }
     }
 }
