@@ -29,6 +29,9 @@ public class EventManager : MonoBehaviour
 
     [Header("Random events (optional)")]
     [SerializeField] bool runRandomEvents = true;
+    [Tooltip("Seconds after the tutorial finishes before the first random event may fire.")]
+    [SerializeField] float postTutorialDelay = 20f;
+    [Tooltip("Seconds between later random events.")]
     [SerializeField] float randomEventInterval = 45f;
     float randomEventTimer;
     Action[] actions;
@@ -55,21 +58,21 @@ public class EventManager : MonoBehaviour
         TickIncomingTimeout();
         TickDebugKeys();
 
-        // Random distractions only after the player has picked up the phone
-        // and finished every tutorial slide.
+        // Random distractions only after every tutorial slide is done, then wait
+        // postTutorialDelay before the first one.
         ResolvePhone();
         if (!runRandomEvents || actions == null || actions.Length == 0)
             return;
         if (phone == null || !phone.TutorialFinished)
         {
             tutorialUnlocked = false;
-            randomEventTimer = randomEventInterval;
+            randomEventTimer = Mathf.Max(0.1f, postTutorialDelay);
             return;
         }
         if (!tutorialUnlocked)
         {
             tutorialUnlocked = true;
-            randomEventTimer = randomEventInterval;
+            randomEventTimer = Mathf.Max(0.1f, postTutorialDelay);
             return;
         }
 

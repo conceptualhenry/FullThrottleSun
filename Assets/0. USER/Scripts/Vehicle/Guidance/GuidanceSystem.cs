@@ -290,8 +290,10 @@ namespace FullThrottleSun.Vehicle
         void SetVisible(bool on)
         {
             visible = on;
+            // Empty copy = arrow only (dash canvas carries the words).
+            bool showPrompt = on && !string.IsNullOrWhiteSpace(currentText);
             if (prompt != null)
-                prompt.gameObject.SetActive(on);
+                prompt.gameObject.SetActive(showPrompt);
             if (arrowRoot != null)
                 arrowRoot.gameObject.SetActive(on && target != null);
         }

@@ -1,4 +1,5 @@
 using System.Collections;
+using FullThrottleSun.Vehicle.Phone;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -14,8 +15,16 @@ public class SleepTimer : MonoBehaviour
     public TextMeshProUGUI reasonText;
     public GameObject lostScreen;
 
+    [Header("Tutorial gate")]
+    [SerializeField] bool waitForTutorial = true;
+    [SerializeField] float postTutorialDelay = 20f;
+
+    PhoneOS phone;
+    bool sleepStarted;
+
     void Start()
     {
+        phone = FindAnyObjectByType<PhoneOS>(FindObjectsInactive.Include);
         if (energySlider != null)
         {
             energySlider.maxValue = energyTimer;
@@ -29,6 +38,8 @@ public class SleepTimer : MonoBehaviour
 
     void Update()
     {
+        if (!sleepStarted)
+            return;
         var keyboard = Keyboard.current;
         if (!stopTimer && keyboard != null && keyboard.shiftKey.wasPressedThisFrame)
             RestartTimer();
@@ -36,6 +47,32 @@ public class SleepTimer : MonoBehaviour
 
     IEnumerator StartTimerClock()
     {
+        while (waitForTutorial && !TutorialReady())
+        {
+            energyTimer = maxTime;
+            if (energySlider != null)
+                energySlider.value = energyTimer;
+            yield return null;
+        }
+
+        if (waitForTutorial && postTutorialDelay > 0f)
+        {
+            float wait = postTutorialDelay;
+            while (wait > 0f)
+            {
+                wait -= Time.deltaTime;
+                energyTimer = maxTime;
+                if (energySlider != null)
+                    energySlider.value = energyTimer;
+                yield return null;
+            }
+        }
+
+        sleepStarted = true;
+        energyTimer = maxTime;
+        if (energySlider != null)
+            energySlider.value = energyTimer;
+
         while(stopTimer == false)
         {
             energyTimer -= Time.deltaTime;
@@ -58,8 +95,18 @@ public class SleepTimer : MonoBehaviour
         }
     }
 
+    bool TutorialReady()
+    {
+        if (phone == null)
+            phone = FindAnyObjectByType<PhoneOS>(FindObjectsInactive.Include);
+        return phone == null || phone.TutorialFinished || phone.SkipTutorial;
+    }
+
     public void RestartTimer()
     {
+        if (!sleepStarted)
+            return;
+
         energyTimer = maxTime;
         if (energySlider != null)
             energySlider.value = energyTimer;

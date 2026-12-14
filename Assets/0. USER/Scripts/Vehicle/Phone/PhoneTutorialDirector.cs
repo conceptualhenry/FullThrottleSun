@@ -16,7 +16,7 @@ namespace FullThrottleSun.Vehicle.Phone
         [SerializeField] PhoneAttentionRinger ringer;
         [SerializeField] TireFrictionCar car;
         [SerializeField] EventManager eventManager;
-        [SerializeField] float firstCallDelay = 45f;
+        [SerializeField] float firstCallDelay = 20f;
         [SerializeField] float minSpeedForCallKmh = 15f;
 
         bool firstCallQueued;

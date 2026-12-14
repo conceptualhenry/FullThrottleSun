@@ -135,11 +135,13 @@ namespace FullThrottleSun.Vehicle
             if (car == null || viewCamera == null)
                 ResolveRefs();
 
-            HandleKeyboard();
+            bool shiftAllowed = TutorialActionGate.CanShift;
+            if (shiftAllowed)
+                HandleKeyboard();
 
             float poseTarget = PoseForGear(gear);
 
-            if (VirtualController.IsTrackedController)
+            if (shiftAllowed && VirtualController.IsTrackedController)
                 UpdateGrab();
             else if (held)
             {
@@ -149,7 +151,7 @@ namespace FullThrottleSun.Vehicle
 
             Active = held ? this : (Active == this ? null : Active);
 
-            if (held && TryGetHandWorld(heldHand, out Vector3 worldPos, out _))
+            if (shiftAllowed && held && TryGetHandWorld(heldHand, out Vector3 worldPos, out _))
             {
                 HandleHandThrow(worldPos);
                 Vector2 stick = VirtualController.GetThumbstick(heldHand);

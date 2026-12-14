@@ -1,3 +1,4 @@
+using FullThrottleSun.Vehicle.Phone;
 using UnityEngine;
 
 namespace FullThrottleSun.Vehicle
@@ -5,6 +6,7 @@ namespace FullThrottleSun.Vehicle
     /// <summary>
     /// While the energy drink can is held near the head camera, refill sleep energy
     /// (<see cref="SleepTimer"/> and/or Dorisline <see cref="TimerManager"/>).
+    /// Sleep drain / sip only matter after the phone tutorial is finished.
     /// </summary>
     [RequireComponent(typeof(HandGrabbable))]
     public class EnergyDrinkSip : MonoBehaviour
@@ -13,6 +15,7 @@ namespace FullThrottleSun.Vehicle
         [SerializeField] TimerManager timerManager;
         [SerializeField] HandGrabbable grab;
         [SerializeField] Transform head;
+        [SerializeField] PhoneOS phone;
         [SerializeField] float sipRadius = 0.28f;
         [SerializeField] float cooldown = 1.5f;
 
@@ -24,6 +27,8 @@ namespace FullThrottleSun.Vehicle
                 grab = GetComponent<HandGrabbable>();
             ResolveSleepSystems();
             ResolveHead();
+            if (phone == null)
+                phone = FindAnyObjectByType<PhoneOS>(FindObjectsInactive.Include);
         }
 
         void ResolveSleepSystems()
@@ -56,6 +61,10 @@ namespace FullThrottleSun.Vehicle
             if (grab == null || !grab.IsHeld)
                 return;
             if (Time.time < nextSipTime)
+                return;
+            if (phone == null)
+                phone = FindAnyObjectByType<PhoneOS>(FindObjectsInactive.Include);
+            if (phone != null && !phone.TutorialFinished && !phone.SkipTutorial)
                 return;
 
             if (head == null)
