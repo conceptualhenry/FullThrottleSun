@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{bbf11e21-494d-43a3-a041-2bff67b440a9}">
+		<property name="assetPath">
+			<value>Misc/112211__omegazeta__motorola_ultra_classic.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>22.0499992</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>4</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{4b8f4bfa-abaa-4c75-ad13-6327ed18630e}</destination>
+		</relationship>
+	</object>
+</objects>
