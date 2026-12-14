@@ -105,6 +105,11 @@ namespace FullThrottleSun.Vehicle
             wasTutorialFinished = os != null && os.TutorialFinished;
         }
 
+        void OnEnable()
+        {
+            Instance = this;
+        }
+
         void OnDestroy()
         {
             if (Instance == this)
@@ -134,7 +139,8 @@ namespace FullThrottleSun.Vehicle
                 return PageKind.None;
             if (os.Mode == PhoneMode.IncomingCall)
                 return PageKind.None;
-            if (os.Mode != PhoneMode.Tutorial || !os.IsHeld)
+            // Keep the active slide even if the phone was put down (need free hands for wheel / horn).
+            if (os.Mode != PhoneMode.Tutorial)
                 return PageKind.None;
 
             switch (os.TutorialIndex)
@@ -152,7 +158,7 @@ namespace FullThrottleSun.Vehicle
         {
             if (os == null || os.TutorialFinished || os.SkipTutorial)
                 return true;
-            if (os.Mode != PhoneMode.Tutorial || !os.IsHeld)
+            if (os.Mode != PhoneMode.Tutorial)
                 return false;
 
             PageKind page = CurrentPageKind();
@@ -186,7 +192,7 @@ namespace FullThrottleSun.Vehicle
 
         void TrackPageProgress()
         {
-            if (os == null || os.TutorialFinished || !os.IsHeld || os.Mode != PhoneMode.Tutorial)
+            if (os == null || os.TutorialFinished || os.Mode != PhoneMode.Tutorial)
                 return;
 
             PageKind page = CurrentPageKind();
@@ -232,51 +238,62 @@ namespace FullThrottleSun.Vehicle
                 else
                     next = null;
             }
-            else if (!os.IsHeld)
+            else if (os.Mode == PhoneMode.Tutorial)
+            {
+                // Still on the first slide and phone not held → pickup cue.
+                if (!os.IsHeld && os.TutorialIndex == 0)
+                {
+                    next = pickupPrompt;
+                    wantArrow = true;
+                    target = phone;
+                    offset = phoneArrowOffset;
+                }
+                else
+                {
+                    switch (CurrentPageKind())
+                    {
+                        case PageKind.Grab:
+                            next = grabPagePrompt;
+                            break;
+                        case PageKind.Steer:
+                            next = steerDone ? steerReadyPrompt : steerPrompt;
+                            wantArrow = !steerDone;
+                            target = wheelArrowTarget != null
+                                ? wheelArrowTarget
+                                : (wheelGrab != null ? wheelGrab.transform : null);
+                            offset = wheelArrowOffset;
+                            break;
+                        case PageKind.Gauges:
+                            next = gaugesPrompt;
+                            wantArrow = gaugesArrowTarget != null;
+                            target = gaugesArrowTarget;
+                            offset = gaugesArrowOffset;
+                            break;
+                        case PageKind.Shift:
+                            next = shiftDone ? shiftReadyPrompt : shiftPrompt;
+                            wantArrow = !shiftDone;
+                            target = shiftArrowTarget != null
+                                ? shiftArrowTarget
+                                : (shiftLever != null ? shiftLever.transform : null);
+                            offset = shiftArrowOffset;
+                            break;
+                        case PageKind.Horn:
+                            next = hornDone ? hornReadyPrompt : hornPrompt;
+                            wantArrow = !hornDone;
+                            target = hornArrowTarget != null
+                                ? hornArrowTarget
+                                : (horn != null ? horn.transform : null);
+                            offset = hornArrowOffset;
+                            break;
+                    }
+                }
+            }
+            else
             {
                 next = pickupPrompt;
                 wantArrow = true;
                 target = phone;
                 offset = phoneArrowOffset;
-            }
-            else if (os.Mode == PhoneMode.Tutorial)
-            {
-                switch (CurrentPageKind())
-                {
-                    case PageKind.Grab:
-                        next = grabPagePrompt;
-                        break;
-                    case PageKind.Steer:
-                        next = steerDone ? steerReadyPrompt : steerPrompt;
-                        wantArrow = !steerDone;
-                        target = wheelArrowTarget != null
-                            ? wheelArrowTarget
-                            : (wheelGrab != null ? wheelGrab.transform : null);
-                        offset = wheelArrowOffset;
-                        break;
-                    case PageKind.Gauges:
-                        next = gaugesPrompt;
-                        wantArrow = gaugesArrowTarget != null;
-                        target = gaugesArrowTarget;
-                        offset = gaugesArrowOffset;
-                        break;
-                    case PageKind.Shift:
-                        next = shiftDone ? shiftReadyPrompt : shiftPrompt;
-                        wantArrow = !shiftDone;
-                        target = shiftArrowTarget != null
-                            ? shiftArrowTarget
-                            : (shiftLever != null ? shiftLever.transform : null);
-                        offset = shiftArrowOffset;
-                        break;
-                    case PageKind.Horn:
-                        next = hornDone ? hornReadyPrompt : hornPrompt;
-                        wantArrow = !hornDone;
-                        target = hornArrowTarget != null
-                            ? hornArrowTarget
-                            : (horn != null ? horn.transform : null);
-                        offset = hornArrowOffset;
-                        break;
-                }
             }
 
             bool sameTarget = arrowTarget == target;

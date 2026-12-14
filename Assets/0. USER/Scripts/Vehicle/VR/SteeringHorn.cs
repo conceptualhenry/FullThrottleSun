@@ -50,9 +50,10 @@ namespace FullThrottleSun.Vehicle
             audioSource.playOnAwake = false;
             audioSource.spatialBlend = 0f;
             audioSource.volume = 1f;
-            audioSource.loop = loopWhileHeld;
             audioSource.mute = false;
+            audioSource.enabled = true;
             audioSource.priority = 64;
+            audioSource.bypassEffects = true;
             audioSource.bypassListenerEffects = true;
 
             if (hornClip == null)
@@ -62,6 +63,7 @@ namespace FullThrottleSun.Vehicle
             if (hornClip != null && hornClip.loadState == AudioDataLoadState.Unloaded)
                 hornClip.LoadAudioData();
             audioSource.clip = hornClip;
+            audioSource.loop = loopWhileHeld;
         }
 
         static AudioClip BuildFallbackClip()
