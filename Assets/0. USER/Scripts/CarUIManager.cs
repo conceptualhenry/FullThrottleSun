@@ -34,13 +34,14 @@ public class CarUIManager : MonoBehaviour
         mph = car.GetComponent<Rigidbody>().linearVelocity.magnitude * mphScalar;
         float mps = mph / 3600;
         milesDriven += mps;
-        if (milesDisplay.enabled)
+        if (milesDisplay != null)
         {
             milesDisplay.text = milesDriven.ToString("F2") + " miles driven";
         }
-        if (mphDisplay.enabled)
+        if (mphDisplay != null)
         {
             mphDisplay.text = Mathf.Round(mph).ToString();
+            print("display enabled. mph: " + mph);
         }
 
     }

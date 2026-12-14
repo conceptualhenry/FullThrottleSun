@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
@@ -26,9 +27,16 @@ public class HonkToStart : MonoBehaviour, IPointerClickHandler
         onClick.Invoke();
     }
 
+    public void OnTriggerEnter(Collider other)
+    {
+        print("entered entered");
+        StartCoroutine(waitMenu());
+    }
+
     public void StartGame()
     {
-        SceneManager.LoadScene("_FinalWinterBuild");
+        SceneManager.LoadScene("0_Build");
+        //SceneManager.LoadScene("_FinalWinterBuild");
     }
 
     public void ControlScene()
@@ -41,5 +49,11 @@ public class HonkToStart : MonoBehaviour, IPointerClickHandler
     {
         MenuScreen.SetActive(true);
         ControlScreen.SetActive(false);
+    }
+
+    IEnumerator waitMenu()
+    {
+        yield return new WaitForSeconds(10);
+        StartGame();
     }
 }

@@ -395,7 +395,7 @@
 			<value>0.17985611510791366</value>
 		</property>
 		<property name="value">
-			<value>3.81469727e-06</value>
+			<value>5</value>
 		</property>
 	</object>
 	<object class="AutomationPoint" id="{f90c2021-58fb-4f19-af39-6477568c5c34}">
@@ -411,7 +411,7 @@
 			<value>0.0047961630695443642</value>
 		</property>
 		<property name="value">
-			<value>0.0514183044</value>
+			<value>4</value>
 		</property>
 	</object>
 	<object class="AutomationPoint" id="{cdb2faa5-1a01-46ec-bc54-a32674a2fd06}">

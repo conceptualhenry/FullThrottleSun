@@ -2,6 +2,7 @@ using System;
 using TMPro;
 //using UnityEditor.AssetImporters;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class ViolationTracker : MonoBehaviour
 {
@@ -65,7 +66,8 @@ public class ViolationTracker : MonoBehaviour
             }
             else if( currentViolations == 3)
             {
-                //end game
+                //end game TODO!!!
+                UnityEngine.SceneManagement.SceneManager.LoadScene(0);
             }
         }
     }
