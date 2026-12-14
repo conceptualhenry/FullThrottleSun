@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{20a75e79-42bc-49af-b05d-e1e6ed531d36}">
+		<property name="name">
+			<value>Acceleration</value>
+		</property>
+		<relationship name="folder">
+			<destination>{ecb913ae-73ae-4e50-b106-60e78a175d2f}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{0a7c89c0-0cee-4a47-af79-ee24cb7e6339}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{0a7c89c0-0cee-4a47-af79-ee24cb7e6339}">
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

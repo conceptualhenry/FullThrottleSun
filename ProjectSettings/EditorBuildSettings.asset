@@ -14,7 +14,7 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/Radio.unity
     guid: 24ac1af230427a74abee8c7061566c82
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/MenuEndScreen.unity
     guid: a3ff0365f10b64a4cbfe77b3cf1007c9
   - enabled: 1
