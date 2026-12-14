@@ -85713,6 +85713,8 @@ MonoBehaviour:
   maxIntensity: 1
   energyTimer: 45
   maxTime: 45
+  waitForTutorial: 1
+  postTutorialDelay: 20
   tempTimer: 0
 --- !u!114 &206576283
 MonoBehaviour:
@@ -556713,7 +556715,7 @@ Transform:
   m_GameObject: {fileID: 1376977018}
   serializedVersion: 2
   m_LocalRotation: {x: 0.40821788, y: -0.23456968, z: 0.10938163, w: 0.8754261}
-  m_LocalPosition: {x: 0, y: 3, z: 0}
+  m_LocalPosition: {x: 0, y: 2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -670130,6 +670132,7 @@ MonoBehaviour:
   timerManager: {fileID: 206576282}
   grab: {fileID: 1648768230}
   head: {fileID: 181513505}
+  phone: {fileID: 0}
   sipRadius: 0.28
   cooldown: 1.5
 --- !u!114 &1648768236
