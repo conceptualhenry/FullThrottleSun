@@ -15,12 +15,36 @@ MonoBehaviour:
   Path: FMOD/FTSFMOD/Build/Desktop/TheDrive.bank
   Name: TheDrive
   StudioPath: bank:/Radio/TheDrive
-  lastModified: 639328121066857154
+  lastModified: 639327713428218437
   FileSizes:
   - Name: Desktop
-    Value: 7939168
+    Value: 7936736
   Exists: 1
---- !u!114 &-7889227180977039667
+--- !u!114 &-4393796518352728414
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Engine/Brake
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: Brake
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 637741559
+    data2: 498354575
+  Type: 0
+  IsGlobal: 0
+  Labels: []
+  Exists: 1
+--- !u!114 &-2942321305786830777
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -30,14 +54,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/TheDriveVoice
+  m_Name: event:/Radio/TheDriveVoice 2
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/TheDriveVoice
+  Path: event:/Radio/TheDriveVoice 2
   Guid:
-    Data1: -760930841
-    Data2: 1191990469
-    Data3: -336856676
-    Data4: -8046202
+    Data1: 665654506
+    Data2: 1148692889
+    Data3: 150279820
+    Data4: -2093359699
   Banks:
   - {fileID: -8104897025245061183}
   IsStream: 1
@@ -46,7 +70,7 @@ MonoBehaviour:
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 3500
+  Length: 1780
 --- !u!114 &-1263369554567240768
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -62,10 +86,10 @@ MonoBehaviour:
   Path: FMOD/FTSFMOD/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639328121066426195
+  lastModified: 639327750296126353
   FileSizes:
   - Name: Desktop
-    Value: 16960
+    Value: 2070688
   Exists: 1
 --- !u!114 &11400000
 MonoBehaviour:
@@ -84,27 +108,33 @@ MonoBehaviour:
   - {fileID: -1263369554567240768}
   - {fileID: -8104897025245061183}
   EditorEvents:
-  - {fileID: 1135797302248185130}
-  - {fileID: -7889227180977039667}
-  - {fileID: 8934761002176774305}
-  - {fileID: 8393099271528048634}
+  - {fileID: 7718481119053589527}
+  - {fileID: 6421978777511829521}
+  - {fileID: 2974817479844034992}
+  - {fileID: -2942321305786830777}
+  - {fileID: 6857496439484177749}
+  - {fileID: 6668832554067683453}
   EditorParameters: []
   MasterBanks:
   - {fileID: -1263369554567240768}
   StringsBanks:
   - {fileID: 2760901062568007239}
   cacheVersion: 131861
-  cacheTime: 639328121066857154
+  cacheTime: 639327750296151765
   SerializableEventsDict:
-  - key: event:/TheDriveMusic
+  - key: event:/CarSFX/Engine
     index: 0
-  - key: event:/TheDriveVoice
+  - key: event:/Radio/TheDriveVoice
     index: 1
-  - key: event:/RadioTransition
+  - key: event:/Radio/TheDriveMusic
     index: 2
-  - key: event:/TheDriveVoice 2
+  - key: event:/Radio/TheDriveVoice 2
     index: 3
---- !u!114 &1135797302248185130
+  - key: event:/Radio/RadioTransition
+    index: 4
+  - key: event:/CarSFX/PhoneRing
+    index: 5
+--- !u!114 &1946448468170445904
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -113,24 +143,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/TheDriveMusic
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/TheDriveMusic
-  Guid:
-    Data1: -622746478
-    Data2: 1191434584
-    Data3: -809433932
-    Data4: -1192715474
-  Banks:
-  - {fileID: -8104897025245061183}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 5000
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Engine/Acceleration
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: Acceleration
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 3964268382
+    data2: 3920437436
+  Type: 0
+  IsGlobal: 0
+  Labels: []
+  Exists: 1
 --- !u!114 &2760901062568007239
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -146,12 +173,12 @@ MonoBehaviour:
   Path: FMOD/FTSFMOD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639328121066426195
+  lastModified: 639327750296151765
   FileSizes:
   - Name: Desktop
-    Value: 1030
+    Value: 1270
   Exists: 1
---- !u!114 &8393099271528048634
+--- !u!114 &2974817479844034992
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -161,14 +188,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/TheDriveVoice 2
+  m_Name: event:/Radio/TheDriveMusic
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/TheDriveVoice 2
+  Path: event:/Radio/TheDriveMusic
   Guid:
-    Data1: 665654506
-    Data2: 1148692889
-    Data3: 150279820
-    Data4: -2093359699
+    Data1: -622746478
+    Data2: 1191434584
+    Data3: -809433932
+    Data4: -1192715474
   Banks:
   - {fileID: -8104897025245061183}
   IsStream: 1
@@ -177,8 +204,32 @@ MonoBehaviour:
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 1780
---- !u!114 &8934761002176774305
+  Length: 5000
+--- !u!114 &3187347456022788668
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Engine/MPH
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: MPH
+  StudioPath: 
+  Min: 0
+  Max: 75
+  Default: 0
+  ID:
+    data1: 4084547734
+    data2: 2901257322
+  Type: 0
+  IsGlobal: 0
+  Labels: []
+  Exists: 1
+--- !u!114 &6421978777511829521
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -188,14 +239,41 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/RadioTransition
+  m_Name: event:/Radio/TheDriveVoice
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/RadioTransition
+  Path: event:/Radio/TheDriveVoice
   Guid:
-    Data1: 154608639
-    Data2: 1077732784
-    Data3: 834575286
-    Data4: 1805792936
+    Data1: -760930841
+    Data2: 1191990469
+    Data3: -336856676
+    Data4: -8046202
+  Banks:
+  - {fileID: -1263369554567240768}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 3500
+--- !u!114 &6668832554067683453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/CarSFX/PhoneRing
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/CarSFX/PhoneRing
+  Guid:
+    Data1: 298639378
+    Data2: 1301083774
+    Data3: 1678273712
+    Data4: -1772413653
   Banks:
   - {fileID: -1263369554567240768}
   IsStream: 0
@@ -204,4 +282,61 @@ MonoBehaviour:
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
+  Length: 3500
+--- !u!114 &6857496439484177749
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Radio/RadioTransition
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Radio/RadioTransition
+  Guid:
+    Data1: 154608639
+    Data2: 1077732784
+    Data3: 834575286
+    Data4: 1805792936
+  Banks:
+  - {fileID: -8104897025245061183}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
   Length: 1000
+--- !u!114 &7718481119053589527
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/CarSFX/Engine
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/CarSFX/Engine
+  Guid:
+    Data1: 626129753
+    Data2: 1230612682
+    Data3: 746795193
+    Data4: -1088608321
+  Banks:
+  - {fileID: -1263369554567240768}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters:
+  - {fileID: 1946448468170445904}
+  - {fileID: 3187347456022788668}
+  - {fileID: -4393796518352728414}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 12601
