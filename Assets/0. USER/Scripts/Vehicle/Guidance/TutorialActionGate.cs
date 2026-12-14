@@ -33,7 +33,8 @@ namespace FullThrottleSun.Vehicle
         {
             if (!IsTutorialLockActive)
                 return true;
-            var hints = PhoneGuidanceHints.Instance;
+            var hints = PhoneGuidanceHints.Instance
+                        ?? Object.FindAnyObjectByType<PhoneGuidanceHints>(FindObjectsInactive.Include);
             return hints != null && hints.IsActionAllowed(kind);
         }
 
