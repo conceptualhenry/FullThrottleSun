@@ -258,6 +258,14 @@ namespace FullThrottleSun.Vehicle.Phone
             contentImage.enabled = sprite != null;
             contentImage.sprite = sprite;
             contentImage.color = sprite != null ? Color.white : new Color(0.08f, 0.09f, 0.1f, 1f);
+            contentImage.preserveAspect = true;
+
+            // Screen stays phone-sized; tutorial landscape slides rotate 90° inside it.
+            if (screenRoot != null)
+                PhoneUIFactory.ApplyPose(screenRoot);
+            PhoneUIFactory.ApplyContentOrientation(
+                contentImage.rectTransform,
+                landscapeSlide: mode == PhoneMode.Tutorial);
 
             if (statusText != null)
             {

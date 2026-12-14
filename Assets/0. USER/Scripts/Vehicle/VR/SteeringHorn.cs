@@ -95,7 +95,11 @@ namespace FullThrottleSun.Vehicle
             return clip;
         }
 
-        void OnEnable() => Active.Add(this);
+        void OnEnable()
+        {
+            Active.Add(this);
+            EnsureAudio();
+        }
 
         void OnDisable()
         {
@@ -105,6 +109,15 @@ namespace FullThrottleSun.Vehicle
 
         void Update()
         {
+            if (audioSource == null || hornClip == null)
+                EnsureAudio();
+
+            if (!TutorialActionGate.CanHorn)
+            {
+                SetSounding(false, default);
+                return;
+            }
+
             // Flat-screen sanity check: H key always honks if audio is alive.
             var keyboard = UnityEngine.InputSystem.Keyboard.current;
             if (keyboard != null && keyboard.hKey.isPressed)

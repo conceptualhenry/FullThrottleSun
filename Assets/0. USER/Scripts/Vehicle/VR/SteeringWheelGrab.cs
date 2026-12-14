@@ -43,6 +43,9 @@ namespace FullThrottleSun.Vehicle
 
         public bool LeftHolding => leftHolding;
         public bool RightHolding => rightHolding;
+        /// <summary>Current wheel angle in degrees (right positive).</summary>
+        public float WheelAngle => wheelAngle;
+        public bool IsHolding => leftHolding || rightHolding;
 
         LightStalk lightStalk;
         WiperStalk wiperStalk;
@@ -161,16 +164,25 @@ namespace FullThrottleSun.Vehicle
         {
             bool active = viewCamera != null && VirtualController.IsTrackedController && viewCamera.IsHeadTracked;
             firstPerson = active && viewCamera.IsFirstPerson;
+            bool steerAllowed = TutorialActionGate.CanSteer;
 
             bool recentered = viewCamera != null && viewCamera.CalibrationVersion != calibrationVersion;
             if (viewCamera != null)
                 calibrationVersion = viewCamera.CalibrationVersion;
 
             for (int i = 0; i < hands.Length; i++)
-                UpdateHand(hands[i], (ControllerHand)i, active, recentered);
+            {
+                // Always track poses so VRHand meshes stay visible; only wheel grab is gated.
+                if (!steerAllowed && hands[i].holding)
+                {
+                    VrHandClaim.Release((ControllerHand)i, this);
+                    hands[i].holding = false;
+                }
+                UpdateHand(hands[i], (ControllerHand)i, active, recentered, steerAllowed);
+            }
 
             float lockDegrees = car.SteeringWheelLock;
-            bool held = hands[0].holding || hands[1].holding;
+            bool held = steerAllowed && (hands[0].holding || hands[1].holding);
             if (held)
                 // SteerDelta turns counter-clockwise as seen from the driver, which is a left turn.
                 wheelAngle = Mathf.Clamp(wheelAngle - SteerDelta(), -lockDegrees, lockDegrees);
@@ -206,7 +218,7 @@ namespace FullThrottleSun.Vehicle
             return enabled && h.holding;
         }
 
-        void UpdateHand(Hand h, ControllerHand hand, bool active, bool recentered)
+        void UpdateHand(Hand h, ControllerHand hand, bool active, bool recentered, bool allowWheelGrab)
         {
             var state = VirtualController.GetState(hand);
             bool wasTracked = h.tracked;
@@ -234,13 +246,13 @@ namespace FullThrottleSun.Vehicle
             if (h.holding)
             {
                 // While gripping the rim, stay locked — never yield to the horn mid-turn.
-                if (!h.tracked || !VrGrip.IsHeld(hand))
+                if (!h.tracked || !VrGrip.IsHeld(hand) || !allowWheelGrab)
                 {
                     h.holding = false;
                     VrHandClaim.Release(hand, this);
                 }
             }
-            else if (h.tracked && firstPerson && VrGrip.IsDown(hand) && TouchesWheel(h))
+            else if (allowWheelGrab && h.tracked && firstPerson && VrGrip.IsDown(hand) && TouchesWheel(h))
             {
                 Vector3 world = transform.TransformPoint(h.position);
                 Quaternion worldRot = transform.rotation * h.rotation;

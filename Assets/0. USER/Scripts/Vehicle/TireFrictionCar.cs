@@ -59,6 +59,7 @@ namespace FullThrottleSun.Vehicle
         struct Contact
         {
             public Vector3 point;
+            public Vector3 mount;
             public Vector3 forward;
             public Vector3 right;
             public float load;
@@ -409,10 +410,10 @@ namespace FullThrottleSun.Vehicle
                 }
             }
 
-            // Do NOT auto-ignore a scene object named "Ground".
-            // If the raised road is ignored and Ground is too, the car falls through both.
-            // Tag underlay floors with GroundSurface.supportCarBody = false (default catcher),
-            // and only the drive strips with supportCarBody = true.
+            // Winter Freeway sits ~1cm above Terrain. Body ignores Freeway only.
+            // Terrain must keep supportCarBody=false so it still catches a tipped car
+            // (if Terrain is ignored too, throttle tip falls through the world).
+            // Keep belly floors high enough that they do not scrape Terrain at ride height.
         }
 
         void OnValidate()
@@ -502,6 +503,7 @@ namespace FullThrottleSun.Vehicle
                 var surface = hit.collider.GetComponentInParent<GroundSurface>();
                 ref Contact c = ref contacts[i];
                 c.point = hit.point;
+                c.mount = mount;
                 c.forward = forward;
                 c.right = right;
                 c.load = load;
@@ -560,7 +562,10 @@ namespace FullThrottleSun.Vehicle
                 }
 
                 forceSum += fx;
-                rb.AddForceAtPosition(c.forward * fx + c.right * fy, c.point);
+                // Longitudinal at the wheel mount (not ground) so full throttle does not
+                // wheelie over the COM. Lateral stays at the contact patch for yaw feel.
+                rb.AddForceAtPosition(c.forward * fx, c.mount);
+                rb.AddForceAtPosition(c.right * fy, c.point);
             }
 
             float omega = omegaGrip;

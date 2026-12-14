@@ -6,6 +6,8 @@ namespace FullThrottleSun.Vehicle.Phone
     /// <summary>
     /// World-space phone screen on the driver-facing face of the phone
     /// (local −Z — the +Z bezel side faces into the dash).
+    /// Screen always stays phone-sized (portrait). Tutorial landscape slides
+    /// are shown by rotating the Content image 90° inside that rectangle.
     /// </summary>
     public static class PhoneUIFactory
     {
@@ -48,6 +50,7 @@ namespace FullThrottleSun.Vehicle.Phone
                 return false;
 
             ApplyPose(existing);
+            ApplyContentOrientation(contentImage.rectTransform, landscapeSlide: false);
             if (canvas.worldCamera == null)
                 canvas.worldCamera = Camera.main;
 
@@ -85,7 +88,6 @@ namespace FullThrottleSun.Vehicle.Phone
             scaler.referencePixelsPerUnit = 1f;
 
             screenRoot = screenGo.GetComponent<RectTransform>();
-            screenRoot.sizeDelta = new Vector2(ScreenWidthM, ScreenHeightM);
             ApplyPose(screenGo.transform);
 
             var contentGo = new GameObject("Content", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
@@ -93,8 +95,8 @@ namespace FullThrottleSun.Vehicle.Phone
             contentImage = contentGo.GetComponent<Image>();
             contentImage.color = Color.white;
             contentImage.raycastTarget = false;
-            contentImage.preserveAspect = false;
-            Stretch(contentImage.rectTransform);
+            contentImage.preserveAspect = true;
+            ApplyContentOrientation(contentImage.rectTransform, landscapeSlide: false);
 
             var statusGo = new GameObject("Status", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
             statusGo.transform.SetParent(screenRoot, false);
@@ -102,8 +104,7 @@ namespace FullThrottleSun.Vehicle.Phone
             statusText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             if (statusText.font == null)
                 statusText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
-            statusText.fontSize = 1; // metres-based canvas: keep tiny relative to 0.11m height — use world-ish
-            // With metre sizeDelta, fontSize is in the same units; use a readable fraction of height.
+            statusText.fontSize = 1;
             statusText.resizeTextForBestFit = true;
             statusText.resizeTextMinSize = 1;
             statusText.resizeTextMaxSize = 48;
@@ -119,15 +120,48 @@ namespace FullThrottleSun.Vehicle.Phone
             os.BindBuiltUi(canvas, group, screenRoot, contentImage, statusText);
         }
 
-        /// <summary>Driver-facing face = local −Z, canvas forward = −Z.</summary>
+        /// <summary>Driver-facing face = local −Z, canvas forward = −Z. Always phone-sized portrait.</summary>
         public static void ApplyPose(Transform screen)
         {
+            if (screen == null)
+                return;
             screen.localPosition = new Vector3(0f, 0f, ZOffset);
             screen.localRotation = Quaternion.Euler(0f, 180f, 0f);
             screen.localScale = Vector3.one;
             var rt = screen as RectTransform ?? screen.GetComponent<RectTransform>();
             if (rt != null)
                 rt.sizeDelta = new Vector2(ScreenWidthM, ScreenHeightM);
+        }
+
+        /// <summary>
+        /// Landscape tutorial art: rotate Content 90° and size it so the rotated
+        /// rect still fits inside the portrait phone screen (no overflow).
+        /// After Z=90, local width → screen height, local height → screen width.
+        /// </summary>
+        public static void ApplyContentOrientation(RectTransform content, bool landscapeSlide)
+        {
+            if (content == null)
+                return;
+
+            content.anchorMin = new Vector2(0.5f, 0.5f);
+            content.anchorMax = new Vector2(0.5f, 0.5f);
+            content.pivot = new Vector2(0.5f, 0.5f);
+            content.anchoredPosition = Vector2.zero;
+
+            if (landscapeSlide)
+            {
+                // Rotated 90°: use (H, W) so it maps back onto the portrait screen bounds.
+                // Screen root is Y=180 (driver-facing) which mirrors UVs — flip X to correct it.
+                content.sizeDelta = new Vector2(ScreenHeightM, ScreenWidthM);
+                content.localRotation = Quaternion.Euler(0f, 0f, 90f);
+                content.localScale = new Vector3(-1f, 1f, 1f);
+            }
+            else
+            {
+                content.sizeDelta = new Vector2(ScreenWidthM, ScreenHeightM);
+                content.localRotation = Quaternion.identity;
+                content.localScale = Vector3.one;
+            }
         }
 
         public static void Stretch(RectTransform rt)
@@ -137,6 +171,7 @@ namespace FullThrottleSun.Vehicle.Phone
             rt.offsetMin = Vector2.zero;
             rt.offsetMax = Vector2.zero;
             rt.localScale = Vector3.one;
+            rt.localRotation = Quaternion.identity;
         }
     }
 }

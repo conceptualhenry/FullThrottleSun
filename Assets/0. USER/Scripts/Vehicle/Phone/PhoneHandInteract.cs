@@ -77,7 +77,18 @@ namespace FullThrottleSun.Vehicle.Phone
             {
                 case PhoneMode.Tutorial:
                     if (a)
-                        os.TutorialNext();
+                    {
+                        if (TutorialActionGate.CanAdvancePhonePage())
+                            os.TutorialNext();
+                        else
+                        {
+                            var hints = PhoneGuidanceHints.Instance
+                                        ?? GetComponent<PhoneGuidanceHints>()
+                                        ?? FindAnyObjectByType<PhoneGuidanceHints>();
+                            if (hints != null)
+                                hints.NotifyAdvanceBlocked();
+                        }
+                    }
                     else if (b)
                         os.TutorialPrevious();
                     break;

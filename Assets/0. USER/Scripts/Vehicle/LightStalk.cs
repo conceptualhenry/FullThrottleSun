@@ -139,12 +139,20 @@ namespace FullThrottleSun.Vehicle
 
             float turnPose = 0f;
             float beamPose = 0f;
+            bool lightsAllowed = TutorialActionGate.CanUseLights;
 
-            UpdateGrab();
+            if (lightsAllowed)
+                UpdateGrab();
+            else if (held)
+            {
+                VrHandClaim.Release(heldHand, this);
+                held = false;
+            }
+
             IsHeld = held;
             Active = held ? this : (Active == this ? null : Active);
 
-            if (held)
+            if (lightsAllowed && held)
             {
                 Vector2 stick = VirtualController.GetThumbstick(heldHand);
                 HandleTurn(stick.x);
