@@ -14,12 +14,24 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/Radio.unity
     guid: 24ac1af230427a74abee8c7061566c82
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/MenuEndScreen.unity
     guid: a3ff0365f10b64a4cbfe77b3cf1007c9
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/_FinalWinterBuild.unity
     guid: 56a3ea492f4d37d4fbf0da9cd4ab4d79
+  - enabled: 0
+    path: Assets/Scenes/__desperatetest.unity
+    guid: caeae00e4ff45894aa1025d3e23cfa37
+  - enabled: 0
+    path: Assets/Scenes/0_Build.unity
+    guid: cf46e5187aae63744a04f70be01dad31
+  - enabled: 0
+    path: Assets/Scenes/_FinalWinterBuild 1.unity
+    guid: 9d7fa0eee5e8d814e9ee084249f33d4e
+  - enabled: 1
+    path: Assets/Scenes/00_Build.unity
+    guid: 9ea9b5da394f7f147846856244ce4a54
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2f2717520f83647438baedde88a6e250, type: 3}
     com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: b33dac90610bf56448ea8827dc622758, type: 2}
