@@ -87,9 +87,10 @@ namespace FullThrottleSun.Vehicle
             if (rb != null)
             {
                 // Parked / held: no contacts. Release turns detection back on.
+                // None while parked — Interpolate on a child RB under the moving car causes seat drift.
                 rb.isKinematic = true;
                 rb.detectCollisions = false;
-                rb.interpolation = RigidbodyInterpolation.Interpolate;
+                rb.interpolation = RigidbodyInterpolation.None;
                 rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
             }
 
@@ -234,26 +235,60 @@ namespace FullThrottleSun.Vehicle
             heldHand = hand;
             cachedScale = transform.lossyScale;
 
-            // World-space free body while held / after release (parented RB under a moving car is unstable).
-            if (physicsOnRelease && transform.parent != null)
-                transform.SetParent(null, true);
+            // Capture the pose the player sees (parented cabin child), then free the body.
+            // Do not re-snap from a car-local slot — that is what twitched at high speed.
+            var seat = GetComponent<CabinLoosePropGuard>();
+            if (seat != null)
+            {
+                rb = seat.EnsurePhysicsBody();
+            }
+            else
+            {
+                Vector3 worldPos = transform.position;
+                Quaternion worldRot = transform.rotation;
+                if (physicsOnRelease && transform.parent != null)
+                    transform.SetParent(null, true);
+                transform.SetPositionAndRotation(worldPos, worldRot);
+                rb = GetComponent<Rigidbody>();
+                if (physicsOnRelease && rb == null)
+                    rb = gameObject.AddComponent<Rigidbody>();
+                if (rb != null)
+                {
+                    rb.isKinematic = true;
+                    rb.detectCollisions = false;
+                    rb.interpolation = RigidbodyInterpolation.Interpolate;
+                    rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+                    rb.position = worldPos;
+                    rb.rotation = worldRot;
+                    rb.linearVelocity = Vector3.zero;
+                    rb.angularVelocity = Vector3.zero;
+                }
+            }
 
+            Vector3 grabPos = transform.position;
+            Quaternion grabRot = transform.rotation;
             if (rb != null)
             {
                 rb.isKinematic = true;
                 // Must stay false while held — MovePosition into chassis would torque the car.
                 rb.detectCollisions = false;
+                rb.interpolation = RigidbodyInterpolation.Interpolate;
+                rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+                grabPos = rb.position;
+                grabRot = rb.rotation;
                 rb.linearVelocity = Vector3.zero;
                 rb.angularVelocity = Vector3.zero;
             }
 
-            localPos = Quaternion.Inverse(rot) * (transform.position - pos);
-            localRot = Quaternion.Inverse(rot) * transform.rotation;
-            pinLocalPos = transform.InverseTransformPoint(pos);
-            pinLocalRot = Quaternion.Inverse(transform.rotation) * rot;
+            IgnoreDriveChassisContacts();
 
-            prevWorldPos = transform.position;
-            prevWorldRot = transform.rotation;
+            localPos = Quaternion.Inverse(rot) * (grabPos - pos);
+            localRot = Quaternion.Inverse(rot) * grabRot;
+            pinLocalPos = Quaternion.Inverse(grabRot) * (pos - grabPos);
+            pinLocalRot = Quaternion.Inverse(grabRot) * rot;
+
+            prevWorldPos = grabPos;
+            prevWorldRot = grabRot;
             throwVelocity = Vector3.zero;
             throwAngularVelocity = Vector3.zero;
             hasMotionSample = false;
@@ -271,14 +306,25 @@ namespace FullThrottleSun.Vehicle
             held = false;
             VrHandClaim.Release(hand, this);
 
-            if (!dropPhysics || !physicsOnRelease || rb == null)
+            var seat = GetComponent<CabinLoosePropGuard>();
+            if (seat != null)
+                seat.NotifyReleased();
+
+            if (!dropPhysics || !physicsOnRelease)
                 return;
+
+            rb = GetComponent<Rigidbody>();
+            if (rb == null)
+                rb = gameObject.AddComponent<Rigidbody>();
 
             if (transform.parent != null)
                 transform.SetParent(null, true);
 
             rb.isKinematic = false;
             rb.detectCollisions = true;
+            rb.interpolation = RigidbodyInterpolation.Interpolate;
+            rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+            IgnoreDriveChassisContacts();
             Vector3 v = Vector3.ClampMagnitude(throwVelocity * throwVelocityScale, maxThrowSpeed);
             // Match car motion when releasing in/near the cabin so the prop does not
             // inherit only hand jitter and slam through the floor relative to the car.

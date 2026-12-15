@@ -456,4 +456,5 @@ MonoBehaviour:
   car: {fileID: 0}
   directionalLight: {fileID: 0}
   worldOffset: {x: 0, y: 247, z: 923}
+  lockWorldAxes: 0
   aimHeight: 1.2

@@ -3,9 +3,14 @@ using UnityEngine;
 namespace FullThrottleSun.Vehicle
 {
     /// <summary>
-    /// Keeps free grabbable cabin props (phone / can / Rubik) from sliding out while driving.
-    /// Out of cabin → snap back to each prop's <b>on-car</b> rest pose (car-local spawn),
-    /// not a world-space origin. Settled free props re-parent onto the car.
+    /// Cabin props (phone / can / Rubik) stay glued to one car-local seat while parked.
+    ///
+    /// Parked = pure Transform child of the car (no Rigidbody). Nested RBs under the drive
+    /// body are what made props crawl backward while driving. Colliders become triggers
+    /// before the RB is removed so they never merge into the car compound (that flipped the car).
+    ///
+    /// Throw → free RB → when settled, re-park at the landed car-local pose.
+    /// Lost far away → original rest seat.
     /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(HandGrabbable))]
@@ -15,20 +20,18 @@ namespace FullThrottleSun.Vehicle
         [SerializeField] Transform car;
 
         [Header("Cabin box (car-local)")]
-        [Tooltip("Center of the keep-inside volume in car local space.")]
         [SerializeField] Vector3 cabinCenter = new Vector3(0f, 0.85f, 0.25f);
-        [Tooltip("Full size of the keep-inside volume in car local space.")]
-        [SerializeField] Vector3 cabinSize = new Vector3(1.5f, 1.1f, 2.0f);
+        [SerializeField] Vector3 cabinSize = new Vector3(1.6f, 1.3f, 2.2f);
 
         [Header("Settle / recover")]
-        [Tooltip("Relative speed (m/s) below which a free prop re-parents onto the car.")]
         [SerializeField] float settleSpeed = 0.55f;
         [SerializeField] float settleAngularSpeed = 2.5f;
-        [Tooltip("If farther than this from the car origin (m), hard-reseating.")]
-        [SerializeField] float maxDistance = 2.2f;
-        [SerializeField] float belowCarY = 0.85f;
+        [SerializeField] float maxDistance = 4f;
+        [SerializeField] float belowCarY = 1.2f;
+        [SerializeField] float releaseGrace = 0.2f;
+        [SerializeField] float freeTimeout = 1.25f;
 
-        [Header("On-car rest pose (car local)")]
+        [Header("On-car rest pose (car local) — emergency only")]
         [SerializeField] Vector3 restLocalPosition = new Vector3(0.25f, 0.85f, 0.55f);
         [SerializeField] Vector3 restLocalEuler = new Vector3(75f, 0f, 0f);
         [SerializeField] bool captureRestOnAwake = true;
@@ -36,23 +39,53 @@ namespace FullThrottleSun.Vehicle
         Rigidbody rb;
         Rigidbody carRb;
         bool restCaptured;
+        bool parked;
         float releasedAt = -999f;
+        float grabStartedAt = -999f;
+
+        Vector3 followLocalPos;
+        Quaternion followLocalRot = Quaternion.identity;
+        Quaternion restLocalRot = Quaternion.identity;
+
+        Collider[] propColliders;
+        bool[] colliderWasTrigger;
 
         void Awake()
         {
             if (grab == null)
                 grab = GetComponent<HandGrabbable>();
             rb = GetComponent<Rigidbody>();
+            CacheColliders();
+
             ResolveCar();
+            restLocalRot = Quaternion.Euler(restLocalEuler);
             if (captureRestOnAwake)
                 CaptureOnCarRest();
+            followLocalPos = restLocalPosition;
+            followLocalRot = restLocalRot;
         }
 
         void Start()
         {
-            // Late capture if car / parent finished wiring after Awake.
+            ResolveCar();
             if (captureRestOnAwake && !restCaptured)
                 CaptureOnCarRest();
+            followLocalPos = restLocalPosition;
+            followLocalRot = restLocalRot;
+
+            if (grab == null || !grab.IsHeld)
+                ReseatOnCar();
+        }
+
+        void CacheColliders()
+        {
+            propColliders = GetComponentsInChildren<Collider>(true);
+            colliderWasTrigger = new bool[propColliders.Length];
+            for (int i = 0; i < propColliders.Length; i++)
+            {
+                if (propColliders[i] != null)
+                    colliderWasTrigger[i] = propColliders[i].isTrigger;
+            }
         }
 
         void ResolveCar()
@@ -63,16 +96,19 @@ namespace FullThrottleSun.Vehicle
                            ?? FindAnyObjectByType<TireFrictionCar>(FindObjectsInactive.Include);
                 if (tire != null)
                     car = tire.transform;
-                else if (transform.parent != null)
+                else if (transform.parent != null && transform.parent.name == "Car")
                     car = transform.parent;
+                else
+                {
+                    var go = GameObject.Find("Car");
+                    if (go != null)
+                        car = go.transform;
+                }
             }
             if (car != null && carRb == null)
                 carRb = car.GetComponent<Rigidbody>();
         }
 
-        /// <summary>
-        /// Store this prop's starting seat as car-local position/rotation (follows the car).
-        /// </summary>
         public void CaptureOnCarRest()
         {
             ResolveCar();
@@ -82,78 +118,206 @@ namespace FullThrottleSun.Vehicle
             if (transform.parent == car)
             {
                 restLocalPosition = transform.localPosition;
-                restLocalEuler = transform.localEulerAngles;
+                restLocalRot = transform.localRotation;
             }
             else
             {
                 restLocalPosition = car.InverseTransformPoint(transform.position);
-                restLocalEuler = (Quaternion.Inverse(car.rotation) * transform.rotation).eulerAngles;
+                restLocalRot = Quaternion.Inverse(car.rotation) * transform.rotation;
             }
+            restLocalEuler = restLocalRot.eulerAngles;
             restCaptured = true;
+            followLocalPos = restLocalPosition;
+            followLocalRot = restLocalRot;
+        }
+
+        public void GetSeatWorldPose(out Vector3 worldPos, out Quaternion worldRot)
+        {
+            worldPos = transform.position;
+            worldRot = transform.rotation;
+        }
+
+        /// <summary>Unparent at the visual pose and restore a Rigidbody for hand drive / throw.</summary>
+        public Rigidbody EnsurePhysicsBody()
+        {
+            parked = false;
+            grabStartedAt = Time.time;
+            releasedAt = -999f;
+
+            Vector3 worldPos = transform.position;
+            Quaternion worldRot = transform.rotation;
+            if (transform.parent != null)
+                transform.SetParent(null, true);
+            transform.SetPositionAndRotation(worldPos, worldRot);
+
+            RestoreColliderTriggers();
+
+            rb = GetComponent<Rigidbody>();
+            if (rb == null)
+                rb = gameObject.AddComponent<Rigidbody>();
+
+            rb.isKinematic = true;
+            rb.detectCollisions = false;
+            rb.interpolation = RigidbodyInterpolation.Interpolate;
+            rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+            rb.position = worldPos;
+            rb.rotation = worldRot;
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+            return rb;
         }
 
         void FixedUpdate()
         {
             if (grab != null && grab.IsHeld)
             {
+                parked = false;
                 releasedAt = -999f;
                 return;
             }
 
             ResolveCar();
-            if (car == null || rb == null)
+            if (car == null)
                 return;
 
-            // Already parked on the car (kinematic child) — leave it.
-            if (transform.parent == car && rb.isKinematic)
+            // Parked furniture: only lock local seat. No Rigidbody → no slide-back.
+            if (parked)
+            {
+                if (transform.parent != car)
+                    AttachSeat(followLocalPos, followLocalRot);
+                else
+                {
+                    transform.localPosition = followLocalPos;
+                    transform.localRotation = followLocalRot;
+                }
                 return;
+            }
 
-            // Just released: give physics a short beat before auto-park.
+            rb = GetComponent<Rigidbody>();
+            if (rb == null)
+            {
+                // Free without RB should not happen — park where we are / rest.
+                ParkWhereSettled();
+                return;
+            }
+
             if (releasedAt < 0f)
                 releasedAt = Time.time;
-            bool grace = Time.time - releasedAt < 0.12f;
+            bool grace = Time.time - releasedAt < releaseGrace;
+            bool grabImmunity = Time.time - grabStartedAt < 0.45f;
+            float freeFor = Time.time - releasedAt;
 
             Vector3 carPos = car.position;
-            Vector3 pos = transform.position;
-            float planar = Vector3.ProjectOnPlane(pos - carPos, car.up).magnitude;
-            float below = Vector3.Dot(carPos - pos, car.up);
+            Vector3 pos = rb.position;
+            Vector3 up = car.up;
+            float planar = Vector3.ProjectOnPlane(pos - carPos, up).magnitude;
+            float below = Vector3.Dot(carPos - pos, up);
             Vector3 local = car.InverseTransformPoint(pos);
             Bounds cabin = new Bounds(cabinCenter, cabinSize);
 
             bool far = planar > maxDistance || below > belowCarY || pos.y < carPos.y - belowCarY;
-            // Left the cabin → back to this prop's on-car rest slot.
-            if (far || !cabin.Contains(local))
+            if (far && !grabImmunity)
             {
                 ReseatOnCar();
                 return;
             }
 
-            if (grace)
+            if (grace || grabImmunity)
                 return;
+
+            if (!cabin.Contains(local))
+            {
+                if (planar < maxDistance * 0.85f && below < belowCarY)
+                    ParkWhereSettled();
+                else
+                    ReseatOnCar();
+                return;
+            }
 
             Vector3 pointVel = carRb != null ? carRb.GetPointVelocity(pos) : Vector3.zero;
             float relSpeed = (rb.linearVelocity - pointVel).magnitude;
-            if (relSpeed <= settleSpeed && rb.angularVelocity.magnitude <= settleAngularSpeed)
+            bool settled = relSpeed <= settleSpeed && rb.angularVelocity.magnitude <= settleAngularSpeed;
+            if (settled || freeFor >= freeTimeout)
                 ParkWhereSettled();
         }
 
-        /// <summary>Stay where it landed, but ride as a kinematic child of the car.</summary>
+        void AttachSeat(Vector3 localPos, Quaternion localRot)
+        {
+            ResolveCar();
+            if (car == null)
+                return;
+
+            followLocalPos = localPos;
+            followLocalRot = localRot;
+
+            // 1) Triggers first so Destroy(RB) cannot merge solid colliders into the car.
+            MakeCollidersTriggersForPark();
+
+            // 2) Drop the independent body — hierarchy alone keeps the seat glued.
+            rb = GetComponent<Rigidbody>();
+            if (rb != null)
+            {
+                Destroy(rb);
+                rb = null;
+            }
+
+            // 3) Pin as a normal child at the seat local pose.
+            transform.SetParent(car, false);
+            transform.localPosition = localPos;
+            transform.localRotation = localRot;
+
+            parked = true;
+            releasedAt = -999f;
+        }
+
+        void MakeCollidersTriggersForPark()
+        {
+            if (propColliders == null || propColliders.Length == 0)
+                CacheColliders();
+
+            for (int i = 0; i < propColliders.Length; i++)
+            {
+                Collider c = propColliders[i];
+                if (c == null)
+                    continue;
+                c.isTrigger = true;
+            }
+        }
+
+        void RestoreColliderTriggers()
+        {
+            if (propColliders == null || propColliders.Length == 0)
+                CacheColliders();
+
+            for (int i = 0; i < propColliders.Length; i++)
+            {
+                Collider c = propColliders[i];
+                if (c == null)
+                    continue;
+                bool wasTrigger = colliderWasTrigger != null && i < colliderWasTrigger.Length && colliderWasTrigger[i];
+                c.isTrigger = wasTrigger;
+            }
+        }
+
         public void ParkWhereSettled()
         {
             if (car == null)
                 return;
 
-            Vector3 localPos = car.InverseTransformPoint(transform.position);
-            Quaternion localRot = Quaternion.Inverse(car.rotation) * transform.rotation;
+            Vector3 worldPos = transform.position;
+            Quaternion worldRot = transform.rotation;
+            rb = GetComponent<Rigidbody>();
+            if (rb != null)
+            {
+                worldPos = rb.position;
+                worldRot = rb.rotation;
+            }
 
-            transform.SetParent(car, false);
-            transform.localPosition = localPos;
-            transform.localRotation = localRot;
-
-            FreezeAsKinematicChild();
+            Vector3 localPos = car.InverseTransformPoint(worldPos);
+            Quaternion localRot = Quaternion.Inverse(car.rotation) * worldRot;
+            AttachSeat(localPos, localRot);
         }
 
-        /// <summary>Snap to the prop's original seat on the car (car-local rest).</summary>
         public void ReseatOnCar()
         {
             if (car == null)
@@ -162,26 +326,19 @@ namespace FullThrottleSun.Vehicle
             if (!restCaptured)
                 CaptureOnCarRest();
 
-            transform.SetParent(car, false);
-            transform.localPosition = restLocalPosition;
-            transform.localRotation = Quaternion.Euler(restLocalEuler);
-
-            FreezeAsKinematicChild();
+            AttachSeat(restLocalPosition, restLocalRot);
         }
 
-        // Keep old name for any external callers / scene refs.
         public void Reseat() => ReseatOnCar();
 
-        void FreezeAsKinematicChild()
+        public void PrepareForGrab() => EnsurePhysicsBody();
+
+        public void NotifyReleased()
         {
-            if (rb != null)
-            {
-                rb.isKinematic = true;
-                rb.detectCollisions = false;
-                rb.linearVelocity = Vector3.zero;
-                rb.angularVelocity = Vector3.zero;
-            }
-            releasedAt = -999f;
+            parked = false;
+            releasedAt = Time.time;
+            rb = GetComponent<Rigidbody>();
+            RestoreColliderTriggers();
         }
 
 #if UNITY_EDITOR
@@ -202,7 +359,6 @@ namespace FullThrottleSun.Vehicle
             Gizmos.DrawCube(cabinCenter, cabinSize);
             Gizmos.color = new Color(0.2f, 0.85f, 1f, 0.9f);
             Gizmos.DrawWireCube(cabinCenter, cabinSize);
-
             Gizmos.color = new Color(1f, 0.75f, 0.2f, 0.9f);
             Gizmos.DrawWireSphere(restLocalPosition, 0.04f);
         }
