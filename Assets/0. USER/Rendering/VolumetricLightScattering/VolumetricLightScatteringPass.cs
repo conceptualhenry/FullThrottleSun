@@ -15,6 +15,7 @@ public sealed class VolumetricLightScatteringPass : ScriptableRenderPass
     const int PassScatter = 1;
 
     static readonly int SunParamsId = Shader.PropertyToID("_SunParams");
+    static readonly int SunWorldId = Shader.PropertyToID("_SunWorldPos");
     static readonly int RayParamsId = Shader.PropertyToID("_RayParams");
     static readonly int VlsColorId = Shader.PropertyToID("_VLSColor");
     static readonly int DepthFadeId = Shader.PropertyToID("_DepthFade");
@@ -23,7 +24,7 @@ public sealed class VolumetricLightScatteringPass : ScriptableRenderPass
     readonly Material material;
     VolumetricLightScatteringFeature.Settings settings;
 
-    Vector2 sunUV;
+    Vector3 sunWorld;
     float intensity;
     bool active;
 
@@ -40,7 +41,7 @@ public sealed class VolumetricLightScatteringPass : ScriptableRenderPass
 
         active = false;
         intensity = 0f;
-        sunUV = new Vector2(0.5f, 0.5f);
+        sunWorld = camera != null ? camera.transform.position + camera.transform.forward * 500f : Vector3.forward * 500f;
 
         if (material == null || camera == null || settings == null)
             return;
@@ -48,7 +49,6 @@ public sealed class VolumetricLightScatteringPass : ScriptableRenderPass
         var car = GameObject.Find("Car");
         Transform sun = car != null ? car.transform.Find("Sun_") : null;
 
-        Vector3 sunWorld;
         if (sun != null)
         {
             sunWorld = sun.position;
@@ -63,17 +63,15 @@ public sealed class VolumetricLightScatteringPass : ScriptableRenderPass
             sunWorld = camera.transform.position - light.transform.forward * 500f;
         }
 
-        Vector3 vp = camera.WorldToViewportPoint(sunWorld);
-        if (vp.z <= 0f)
+        // One shared viewport UV is wrong on Quest 2 single-pass (different FOV / both eyes).
+        // The shader projects the sun per eye. Here we only skip when it is behind the head.
+        Vector3 toSun = sunWorld - camera.transform.position;
+        if (toSun.sqrMagnitude < 1e-4f)
+            return;
+        if (Vector3.Dot(camera.transform.forward, toSun.normalized) < -0.15f)
             return;
 
-        sunUV = new Vector2(vp.x, vp.y);
-        if (sunUV.x < -0.35f || sunUV.x > 1.35f || sunUV.y < -0.35f || sunUV.y > 1.35f)
-            return;
-
-        float centerDist = Vector2.Distance(sunUV, new Vector2(0.5f, 0.5f));
-        float look = 1f - Mathf.Clamp01(centerDist / Mathf.Max(0.05f, settings.falloff));
-        intensity = settings.intensity * look * look;
+        intensity = settings.intensity;
 
         if (settings.requireSunZone)
         {
@@ -107,14 +105,16 @@ public sealed class VolumetricLightScatteringPass : ScriptableRenderPass
         if (!srcColor.IsValid())
             return;
 
-        material.SetVector(SunParamsId, new Vector4(sunUV.x, sunUV.y, settings.sunRadius, intensity));
+        material.SetVector(SunWorldId, sunWorld);
+        material.SetVector(SunParamsId, new Vector4(0.5f, 0.5f, settings.sunRadius, intensity));
         material.SetVector(RayParamsId, new Vector4(settings.decay, settings.exposure, settings.sampleCount, settings.density));
         material.SetColor(VlsColorId, settings.color);
-        // x = near (little emit), y = far (full emit) — same soft ramp as original VLS.
+        // x = near (little emit), y = far (full emit), z = per-eye screen falloff.
         material.SetVector(DepthFadeId, new Vector4(
             settings.depthNear,
             Mathf.Max(settings.depthNear + 0.01f, settings.depthFar),
-            0f, 0f));
+            Mathf.Max(0.05f, settings.falloff),
+            0f));
 
         TextureDesc occlDesc = srcColor.GetDescriptor(renderGraph);
         occlDesc.name = "_VLS_Occlusion";

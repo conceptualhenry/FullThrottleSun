@@ -26,9 +26,10 @@ MonoBehaviour:
     probeSamplingDebugMesh: {fileID: 0}
     probeSamplingDebugTexture: {fileID: 0}
     probeVolumeBlendStatesCS: {fileID: 0}
-  m_RendererFeatures: []
+  m_RendererFeatures:
+  - {fileID: 910001002}
   m_RendererFeatureMap: 
-  m_UseNativeRenderPass: 1
+  m_UseNativeRenderPass: 0
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
   m_AssetVersion: 2
   m_OpaqueLayerMask:
@@ -49,4 +50,31 @@ MonoBehaviour:
   m_DepthPrimingMode: 0
   m_CopyDepthMode: 0
   m_AccurateGbufferNormals: 0
-  m_IntermediateTextureMode: 0
+  m_IntermediateTextureMode: 1
+--- !u!114 &910001002
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0dcec5227518978458f0a14609f518a4, type: 3}
+  m_Name: VolumetricLightScattering
+  m_EditorClassIdentifier: Assembly-CSharp::VolumetricLightScatteringFeature
+  m_Active: 1
+  settings:
+    intensity: 8
+    sunRadius: 0.28
+    decay: 0.94
+    exposure: 2.2
+    sampleCount: 16
+    density: 0.95
+    falloff: 1
+    depthNear: 6
+    depthFar: 22
+    color: {r: 1, g: 0.28, b: 0.1, a: 1}
+    requireSunZone: 1
+    renderPassEvent: 550
+  shader: {fileID: 4800000, guid: 47047973f3e80c64d83c1e3cdd0e3677, type: 3}

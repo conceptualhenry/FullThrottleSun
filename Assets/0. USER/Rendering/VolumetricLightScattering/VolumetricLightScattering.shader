@@ -13,10 +13,11 @@ Shader "Hidden/FullThrottle/VolumetricLightScattering"
         TEXTURE2D_X(_OcclusionTex);
         float4 _OcclusionTex_TexelSize;
 
-        float4 _SunParams;  // xy = sun UV, z = sun radius, w = intensity
-        float4 _RayParams;  // x = decay, y = exposure, z = samples, w = density
+        float4 _SunParams;   // xy unused (per-eye), z = sun radius, w = base intensity
+        float4 _SunWorldPos; // xyz = sun world position
+        float4 _RayParams;   // x = decay, y = exposure, z = samples, w = density
         float4 _VLSColor;
-        float4 _DepthFade;  // x = near (unused for source), y = min eye-depth that counts as light source
+        float4 _DepthFade;   // x = near, y = far, z = screen falloff
 
         // Near geometry = black (occludes). Sky / far = bright emitter.
         // Soft ramp recovers v1-like strength while still letting props cut shafts.
@@ -45,11 +46,26 @@ Shader "Hidden/FullThrottle/VolumetricLightScattering"
             return w * w * (0.35 + 0.65 * w);
         }
 
-        float OcclusionAt(float2 uv)
+        // Per-eye clip projection. Quest 2 / Quest 3 / PC do not share one viewport,
+        // so a single UV from C# puts the disk off-screen on the other headset.
+        void GetEyeSun(out float2 sunUV, out float look)
+        {
+            sunUV = float2(-2.0, -2.0);
+            look = 0.0;
+            float4 clipPos = mul(UNITY_MATRIX_VP, float4(_SunWorldPos.xyz, 1.0));
+            if (clipPos.w <= 0.001)
+                return;
+            sunUV = clipPos.xy / clipPos.w * 0.5 + 0.5;
+            float falloff = max(0.05, _DepthFade.z);
+            float t = 1.0 - saturate(distance(sunUV, float2(0.5, 0.5)) / falloff);
+            look = t * t;
+        }
+
+        float OcclusionAt(float2 uv, float2 sunUV)
         {
             float rawDepth = SampleSceneDepth(uv);
             float source = LightSourceMask(rawDepth);
-            float disk = SunDisk(uv, _SunParams.xy, max(1e-4, _SunParams.z));
+            float disk = SunDisk(uv, sunUV, max(1e-4, _SunParams.z));
             // Mix: strong sun disk + softer far contribution toward the sun (v1 feel).
             return source * saturate(disk + 0.45 * source * disk);
         }
@@ -67,7 +83,8 @@ Shader "Hidden/FullThrottle/VolumetricLightScattering"
             half4 FragOcclusion(Varyings input) : SV_Target
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
-                float o = OcclusionAt(input.texcoord);
+                GetEyeSun(out float2 sunUV, out float look);
+                float o = look > 0.001 ? OcclusionAt(input.texcoord, sunUV) : 0.0;
                 return half4(o, o, o, 1);
             }
             ENDHLSL
@@ -89,8 +106,8 @@ Shader "Hidden/FullThrottle/VolumetricLightScattering"
 
                 half3 scene = SAMPLE_TEXTURE2D_X_LOD(_BlitTexture, sampler_LinearClamp, uv, 0).rgb;
 
-                float2 sunUV = _SunParams.xy;
-                float intensity = _SunParams.w;
+                GetEyeSun(out float2 sunUV, out float look);
+                float intensity = _SunParams.w * look;
                 float decay = saturate(_RayParams.x);
                 float exposure = _RayParams.y;
                 int samples = (int)clamp(_RayParams.z, 4.0, 64.0);
