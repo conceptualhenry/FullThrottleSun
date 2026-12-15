@@ -58,7 +58,7 @@ public sealed class VolumetricLightScatteringFeature : ScriptableRendererFeature
 
     public override void AddRenderPasses(ScriptableRenderer renderer, ref RenderingData renderingData)
     {
-        if (pass == null || material == null)
+        if (pass == null || material == null || material.shader == null || !material.shader.isSupported)
             return;
 
         CameraType camType = renderingData.cameraData.cameraType;
